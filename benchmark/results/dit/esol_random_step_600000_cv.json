@@ -1,0 +1,58 @@
+{
+  "cv": {
+    "Ridge": {
+      "measured log solubility in mols per litre": {
+        "r2": {
+          "mean": 0.6217768146771628,
+          "std": 0.06322840681563968,
+          "n": 15
+        },
+        "rmse": {
+          "mean": 0.6086370212274409,
+          "std": 0.03429788951687645,
+          "n": 15
+        },
+        "mae": {
+          "mean": 0.4545240689356182,
+          "std": 0.02753445165929688,
+          "n": 15
+        }
+      }
+    },
+    "XGBRegressor": {
+      "measured log solubility in mols per litre": {
+        "r2": {
+          "mean": 0.7862933489482572,
+          "std": 0.029858781335977354,
+          "n": 15
+        },
+        "rmse": {
+          "mean": 0.4588587419550546,
+          "std": 0.03349234542488225,
+          "n": 15
+        },
+        "mae": {
+          "mean": 0.3519652743750561,
+          "std": 0.023806081917650615,
+          "n": 15
+        }
+      }
+    }
+  },
+  "test": {
+    "Ridge": {
+      "measured log solubility in mols per litre": {
+        "r2": 0.6232323085072095,
+        "rmse": 0.6008431052313997,
+        "mae": 0.4429044064342293
+      }
+    },
+    "XGBRegressor": {
+      "measured log solubility in mols per litre": {
+        "r2": 0.8016839014062331,
+        "rmse": 0.43591643171709726,
+        "mae": 0.32551618293768475
+      }
+    }
+  }
+}

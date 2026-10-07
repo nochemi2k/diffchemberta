@@ -13,31 +13,27 @@ class LogLinearSchedule(BaseSchedule):
     def __init__(self, eps=1e-3) -> None:
         self.eps = eps
     def __call__(self, t : torch.Tensor) -> torch.Tensor:
-        t *= (1 - self.eps)
-        return 1 - t
+        return 1 - t * (1. - self.eps)
     def grad(self, t : torch.Tensor) -> torch.Tensor:
         t *= (1 - self.eps)
-        return -1 * torch.ones_like(t)
+        return torch.full_like(t, fill_value=-(1.0 - self.eps)) 
 
 class CosineSquaredSchedule(BaseSchedule):
     def __init__(self, eps=1e-3) -> None:
         self.eps = eps
     def __call__(self, t : torch.Tensor) -> torch.Tensor:
         t *= (1 - self.eps)
-        return torch.cos(math.pi * t / 2) ** 2
+        return torch.cos(math.pi * t * (1 - self.eps) / 2) ** 2
     def grad(self, t : torch.Tensor) -> torch.Tensor:
-        t *= (1 - self.eps)
-        return -(math.pi / 2) * torch.sin(math.pi * t)
+        return -(math.pi / 2) * torch.sin(math.pi * t * (1 - self.eps))
 
 class CosineSchedule(BaseSchedule):
     def __init__(self, eps=1e-3) -> None:
         self.eps = eps
     def __call__(self, t : torch.Tensor) -> torch.Tensor:
-        t *= (1 - self.eps)
-        return torch.cos(math.pi * t / 2)
+        return torch.cos(math.pi * t * (1 - self.eps)/ 2)
     def grad(self, t : torch.Tensor) -> torch.Tensor:
-        t *= (1 - self.eps)
-        return -(math.pi / 2) * torch.sin(math.pi * t / 2)
+        return -(math.pi / 2) * torch.sin(math.pi * t * (1 - self.eps) / 2)
     
 
 SCHEDULES = [LogLinearSchedule,CosineSquaredSchedule,CosineSchedule]
