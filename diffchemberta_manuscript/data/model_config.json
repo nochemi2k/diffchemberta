@@ -1,0 +1,23 @@
+{
+  "dit": {
+    "hidden_size": 768,
+    "mlp_ratio": 2,
+    "vocab_size": 512,
+    "num_layers": 12,
+    "num_heads": 16
+  },
+  "roberta": {
+    "vocab_size": 512,
+    "hidden_size": 768,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 16,
+    "intermediate_size": 1536,
+    "max_position_embeddings": 258,
+    "type_vocab_size": 1,
+    "pad_token_id": 0,
+    "mask_token_id": 2,
+    "vocab_type": "bpe",
+    "hidden_dropout_prob": 0.0,
+    "attention_probs_dropout_prob": 0.0
+  }
+}
