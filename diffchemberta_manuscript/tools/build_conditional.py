@@ -128,11 +128,11 @@ def infill_outputs():
     if s is None:
         return
     models = list(dict.fromkeys(s.model))
-    layouts = [l for l in ['prefix', 'middle', 'suffix'] if l in set(s.layout)]
+    layouts = [l for l in ['prefix', 'prefix_free', 'prefix_len', 'middle', 'suffix'] if l in set(s.layout)]
     colors = {**{'dit-mdlm': COLOR['dit'], 'roberta-mdlm': COLOR['mdlm'], 'roberta-mlm-50': COLOR['mlm50'], 'roberta-mlm-15': COLOR['mlm15'], 'gpt2': COLOR['gpt2']}}
     fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.4), gridspec_kw={'wspace': 0.3})
     width = 0.8 / max(len(models), 1)
-    for ax, (col, title) in zip(axs, [('validity', 'validity'), ('retained', 'scaffold retained (all samples)'), ('strict', 'only side chains generated')]):
+    for ax, (col, title) in zip(axs, [('validity', 'validity'), ('decorated', 'scaffold kept, atoms added'), ('strict_decorated', 'only side chains generated')]):
         style(ax)
         for i, m in enumerate(models):
             vals = [s[(s.model == m) & (s.layout == l)][col].mean() if ((s.model == m) & (s.layout == l)).any() else np.nan for l in layouts]
@@ -147,7 +147,7 @@ def infill_outputs():
     save(fig, 'fig_infill')
     lines = [r'\begin{tabular}{llccccc}', r'\toprule', r'Model & Fragment position & Validity & Retained & Side chains only & Unique\textsuperscript{a} & Sim.\ to source \\', r'\midrule']
     for _, r in s.iterrows():
-        lines.append(f"{r['model']} & {r['layout']} & {fmt(r['validity'])} & {fmt(r['retained'])} & {fmt(r['strict'])} & {fmt(r['unique_retained'])} & {fmt(r['sim_to_source'])}" + r' \\')
+        lines.append(f"{r['model']} & {r['layout']} & {fmt(r['validity'])} & {fmt(r['decorated'])} & {fmt(r['strict_decorated'])} & {fmt(r['unique_decorated'])} & {fmt(r['sim_to_source'])}" + r' \\')
     lines += [r'\bottomrule', r'\end{tabular}', '']
     open(os.path.join(TAB, 'tab_infill.tex'), 'w').write('\n'.join(lines))
     print('wrote tab_infill.tex')

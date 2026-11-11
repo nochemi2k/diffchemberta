@@ -20,7 +20,7 @@ import torch
 
 from common import length_hist, load_json, pick_device, read_lines, seed_everything
 from diffchemberta.cond_dit import NoisyPredictor, build_conditional_dit
-from diffchemberta.cond_metrics import canonical, controllability, distribution_metrics
+from diffchemberta.cond_metrics import canonical_set, controllability, distribution_metrics, summarize_guidance
 from diffchemberta.cond_train import SPTokenizer
 from diffchemberta.properties import PropertyScaler
 from diffchemberta.sampling import TaylorGuidance, decode_batch, dit_logits_fn, sample_diffusion, sample_lengths, unconditional_template
@@ -44,7 +44,8 @@ def main():
     ap.add_argument('--top-k', type=int, default=50)
     ap.add_argument('--length-hist', default='train_lens_hist.json')
     ap.add_argument('--max-length', type=int, default=256)
-    ap.add_argument('--novelty-ref', type=int, default=300000)
+    ap.add_argument('--novelty-ref', type=int, default=4000000)
+    ap.add_argument('--n-jobs', type=int, default=os.cpu_count() or 1)
     ap.add_argument('--device', default=None)
     ap.add_argument('--seed', type=int, default=42)
     a = ap.parse_args()
@@ -65,7 +66,7 @@ def main():
     names = load_json(os.path.join(a.data_dir, 'scaler.json'))['names']
     col = raw[:, names.index(prop)]
     targets = np.quantile(col[np.isfinite(col)], a.quantiles)
-    train_can = {canonical(s) for s in read_lines(os.path.join(a.data_dir, 'smiles.txt'), a.novelty_ref)} if a.novelty_ref > 0 else None
+    train_can = canonical_set(read_lines(os.path.join(a.data_dir, 'smiles.txt'), a.novelty_ref), a.n_jobs) if a.novelty_ref > 0 else None
     hist = length_hist(a.length_hist)
     ac = 'cuda' if device.startswith('cuda') else None
     print(f'predictor val: {ck["val"]}\nproperty {prop}, targets {np.round(targets, 3).tolist()}', flush=True)
@@ -93,13 +94,7 @@ def main():
     df.to_csv(os.path.join(a.out_dir, 'cells.csv'), index=False)
     with open(os.path.join(a.out_dir, 'samples.json'), 'w') as fp:
         json.dump(dump, fp)
-    summ = df.groupby('scale')[['validity', 'uniqueness', 'intdiv1', f'{prop}_mae']].mean().reset_index()
-    # correlation between requested and achieved mean across targets, per scale
-    cors = []
-    for w, g in df.groupby('scale'):
-        x, y = g['target'].values, g[f'{prop}_mean'].values
-        cors.append(float(np.corrcoef(x, y)[0, 1]) if len(x) > 2 and np.std(y) > 0 else float('nan'))
-    summ['pearson'] = cors
+    summ = summarize_guidance(df, prop)
     summ.to_csv(os.path.join(a.out_dir, 'summary.csv'), index=False)
     print(summ.round(3).to_string())
 

@@ -103,6 +103,7 @@ def sample_gpt2(
     pad_id: int,
     bos_id: int,
     max_new: int = 256,
+    min_new: int = 0,
     temperature: float = 0.8,
     top_k: typing.Optional[int] = 50,
     null_prompt: typing.Optional[torch.Tensor] = None,
@@ -130,12 +131,14 @@ def sample_gpt2(
 
     generated = [[] for _ in range(B)]
     finished = torch.zeros(B, dtype=torch.bool, device=device)
-    for _ in range(max_new):
+    for step in range(max_new):
         logits = (1.0 + cfg_scale) * logits_c - cfg_scale * logits_u if use_cfg else logits_c
         logits = logits.clone()
         logits[:, base_vocab:] = -float('inf')           # never emit condition tokens
         logits[:, pad_id] = -float('inf')
         logits[:, bos_id] = -float('inf')
+        if step < min_new:
+            logits[:, eos_id] = -float('inf')             # forbid stopping before min_new tokens (length-matched generation)
         probs = torch.softmax(top_k_filter(logits / temperature, top_k), dim=-1)
         nxt = torch.multinomial(probs, 1, generator=generator).squeeze(1)
         nxt = torch.where(finished, torch.full_like(nxt, pad_id), nxt)

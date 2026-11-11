@@ -10,10 +10,13 @@
 
 No model is trained or fine-tuned for this task. The scaffold tokens are placed in a [MASK] template (prefix, suffix or at a random
 position) whose total length equals the token length of the source molecule; the masked models fill the remaining positions with
-bidirectional context. GPT-2 can only continue a prefix, so it is evaluated in the 'prefix' layout with free length (the most favourable
-setting for it). Per scaffold, --n-per-scaffold molecules are sampled and scored with RDKit:
+bidirectional context. GPT-2 can only continue a prefix, so it is evaluated in the prefix layout (free and length-matched, see below). Per scaffold, --n-per-scaffold molecules are sampled and scored with RDKit:
     validity   fraction of parsable outputs          retained  fraction of ALL outputs that contain the scaffold as a substructure
+    decorated  retained AND heavy atoms were added (the bare scaffold does not count)  <- the meaningful success rate
     strict     ... whose Murcko scaffold equals the fixed scaffold (only side chains were generated)
+GPT-2 is run twice: 'prefix_free' (it may stop at once; reported to show that this is degenerate) and 'prefix_len' (it may not stop before the
+total length of the source molecule, matching the template length of the masked models).
+Fragments that are not at the start are tokenised with tok.encode_fragment (no SentencePiece dummy-prefix marker, i.e. no space in the SMILES).
 Results are macro-averaged over scaffolds (summary.csv); per-scaffold results are in per_scaffold.csv.
 """
 import argparse
@@ -87,18 +90,20 @@ def main():
         lm = load_model(spec, cfg, a.tokenizer, a.tokenizer_eos, device)
         steps, temp, topk = dec.get(lm.name, (a.steps, a.temperature, a.top_k))
         tok = lm.tokenizer
-        layouts = ['prefix'] if lm.kind == 'gpt2' else a.layouts
+        layouts = ['prefix_free', 'prefix_len'] if lm.kind == 'gpt2' else a.layouts
         print(f'== {lm.name} ({lm.kind}) steps={steps} T={temp} top_k={topk} layouts={layouts}', flush=True)
         t0 = time.time()
         for layout in layouts:
             for si, (scaf, src) in enumerate(items):
                 gen = torch.Generator(device=device).manual_seed(a.seed + si)
-                fixed = tok.encode(scaf)
+                fixed = tok.encode(scaf) if layout.startswith('prefix') else tok.encode_fragment(scaf)
                 total = min(len(tok.encode(src)), a.max_length)   # RoBERTa / DiT position tables are finite
                 if lm.kind == 'gpt2':
                     pr = torch.as_tensor([[tok.bos_id] + fixed] * a.n_per_scaffold, device=device)
+                    # prefix_free: stops whenever it wants; prefix_len: may not stop before the total length of the source molecule (like the templates)
+                    mn = max(total - len(fixed), 0) if layout == 'prefix_len' else 0
                     gens = sample_gpt2(lm.model, pr, tok.vocab_size, tok.eos_id, tok.pad_id, tok.bos_id, max_new=a.max_length - len(fixed),
-                                       temperature=temp, top_k=topk, generator=gen)
+                                       min_new=mn, temperature=temp, top_k=topk, generator=gen)
                     outs = [tok.decode(fixed + g) for g in gens]
                 else:
                     rng = np.random.default_rng(a.seed + si)
@@ -117,7 +122,7 @@ def main():
             torch.cuda.empty_cache()
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(a.out_dir, 'per_scaffold.csv'), index=False)
-    summ = df.groupby(['model', 'layout'])[['validity', 'retained', 'strict', 'unique_retained', 'same_as_source', 'sim_to_source']].mean().reset_index()
+    summ = df.groupby(['model', 'layout'])[['validity', 'retained', 'decorated', 'strict', 'strict_decorated', 'unique_decorated', 'same_as_source', 'sim_to_source']].mean().reset_index()
     summ['n_scaffolds'] = len(items)
     summ.to_csv(os.path.join(a.out_dir, 'summary.csv'), index=False)
     print(summ.round(3).to_string())

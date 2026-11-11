@@ -25,7 +25,7 @@ import torch
 
 from common import length_hist, load_json, pick_device, read_lines, seed_everything
 from diffchemberta.cond_dit import build_conditional_dit
-from diffchemberta.cond_metrics import canonical, controllability, distribution_metrics
+from diffchemberta.cond_metrics import canonical_set, controllability, distribution_metrics, summarize_cfg
 from diffchemberta.cond_train import SPTokenizer
 from diffchemberta.gpt2_cond import BinSpec, CondVocab, sample_gpt2
 from diffchemberta.properties import PropertyScaler, target_grid
@@ -62,7 +62,9 @@ def main():
     ap.add_argument('--top-k', type=int, default=50)
     ap.add_argument('--length-hist', default='train_lens_hist.json')
     ap.add_argument('--max-length', type=int, default=256)
-    ap.add_argument('--novelty-ref', type=int, default=300000, help='number of training molecules used as novelty reference (0 = skip)')
+    ap.add_argument('--novelty-ref', type=int, default=4000000, help='number of fine-tuning-set molecules used as novelty reference (0 = skip); '
+                    'note: the pre-training corpus is larger, novelty is w.r.t. this subset')
+    ap.add_argument('--n-jobs', type=int, default=os.cpu_count() or 1)
     ap.add_argument('--device', default=None)
     ap.add_argument('--seed', type=int, default=42)
     a = ap.parse_args()
@@ -79,7 +81,7 @@ def main():
     train_can = None
     if a.novelty_ref > 0:
         print('canonicalising novelty reference...', flush=True)
-        train_can = {canonical(s) for s in read_lines(os.path.join(a.data_dir, 'smiles.txt'), a.novelty_ref)}
+        train_can = canonical_set(read_lines(os.path.join(a.data_dir, 'smiles.txt'), a.novelty_ref), a.n_jobs)
     hist = length_hist(a.length_hist)
     use_cuda = device.startswith('cuda')
 
@@ -157,18 +159,9 @@ def main():
     with open(os.path.join(a.out_dir, 'samples.json'), 'w') as fp:
         json.dump(sample_dump, fp)
 
-    summ = []
-    for (cond, w), g in df[df.condition != 'none'].groupby(['condition', 'scale']):
-        s = {'condition': cond, 'scale': w, 'validity': g.validity.mean(), 'uniqueness': g.uniqueness.mean(), 'intdiv1': g.intdiv1.mean()}
-        if 'novelty' in g:
-            s['novelty'] = g.novelty.mean()
-        for n in cond.split(','):
-            s[f'{n}_mae'] = g[f'{n}_mae'].mean()
-            s[f'{n}_pearson'] = pearson(g[f'{n}_target'].values, g[f'{n}_mean'].values)
-            s[f'{n}_spearman'] = spearman(g[f'{n}_target'].values, g[f'{n}_mean'].values)
-        summ.append(s)
-    pd.DataFrame(summ).to_csv(os.path.join(a.out_dir, 'summary.csv'), index=False)
-    print(pd.DataFrame(summ).round(3).to_string())
+    summ = summarize_cfg(df)
+    summ.to_csv(os.path.join(a.out_dir, 'summary.csv'), index=False)
+    print(summ.round(3).to_string())
 
 
 if __name__ == '__main__':

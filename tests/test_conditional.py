@@ -82,15 +82,16 @@ def test_build_from_prefixed_checkpoint(tmp_path):
 def test_infilling_keeps_fixed_tokens(sp_paths):
     tok = SPTokenizer(sp_paths['plain'])
     model = ConditionalDiT(n_props=1, **TINY).eval()
-    frag = tok.encode('c1ccccc1')
     rng = np.random.default_rng(0)
     for layout in ['prefix', 'suffix', 'middle']:
+        frag = tok.encode('c1ccccc1') if layout == 'prefix' else tok.encode_fragment('c1ccccc1')
         ids, am, fx = infill_template([frag] * 6, [len(frag) + 9] * 6, layout, tok.mask_id, tok.pad_id, rng, 'cpu')
         out = sample_diffusion(dit_logits_fn(model), ids, am, tok.mask_id, tok.pad_id, steps=8, temperature=1.0, top_k=0)
         assert (out[fx] == ids[fx]).all()
         assert not ((out == tok.mask_id) & am.bool()).any()
         for s in decode_batch(tok, out, am):
-            assert 'c1ccccc1' in s.replace(' ', '')
+            assert 'c1ccccc1' in s, (layout, s)   # the fixed fragment survives decoding intact (an untrained model may emit other tokens with spaces)
+        assert ' ' not in tok.decode(frag)
 
 
 def test_taylor_guidance_exact_for_linear_predictor_and_steers():
@@ -255,3 +256,16 @@ def test_guided_sampling_moves_the_predictor_value():
         with torch.no_grad():
             means[w] = pred(inputs_embeds=emb(out), attention_mask=am).mean().item()
     assert means[60.0] > means[0.0] + 0.3, means
+
+
+def test_decorated_metric_excludes_bare_fragment():
+    m = infill_metrics(['c1ccccc1', 'c1ccccc1', 'c1ccccc1CC', 'Cc1ccccc1O'], 'c1ccccc1', None)
+    assert m['retained'] == 1.0 and abs(m['decorated'] - 0.5) < 1e-9 and abs(m['strict_decorated'] - 0.5) < 1e-9
+
+
+def test_whitespace_smiles_is_invalid():
+    from diffchemberta.cond_metrics import canonical, canonical_set
+    assert canonical('CC c1ccccc1') is None and canonical('CCO') == 'CCO' and canonical('') is None
+    assert canonical_set(['CCO', 'OCC', 'CC c1ccccc1', 'xx']) == {'CCO'}
+    m = distribution_metrics(['CCO', 'CC c1ccccc1', 'c1ccccc1'], {'c1ccccc1'})
+    assert abs(m['validity'] - 2 / 3) < 1e-9 and abs(m['novelty'] - 0.5) < 1e-9

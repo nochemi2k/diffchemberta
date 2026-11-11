@@ -31,6 +31,22 @@ class SPTokenizer:
     def decode(self, ids: typing.Sequence[int]) -> str:
         return self.sp.decode_ids(list(ids))
 
+    def encode_fragment(self, text: str) -> typing.List[int]:
+        """Tokens of a SMILES fragment that is NOT at the start of a sequence: SentencePiece prepends a dummy-prefix marker
+        to the first piece, which would decode to a space inside the SMILES (and RDKit stops parsing at the space)."""
+        pieces = self.sp.encode_as_pieces(text)
+        first = pieces[0]
+        if first.startswith('\u2581'):
+            rest = first[1:]
+            repl = []
+            if rest:
+                if self.sp.piece_to_id(rest) != self.unk_id:
+                    repl = [rest]
+                else:
+                    repl = list(rest)               # single characters are always in the vocabulary (character_coverage = 1.0)
+            pieces = repl + pieces[1:]
+        return [self.sp.piece_to_id(p) for p in pieces]
+
 
 class SmilesPropertyDataset(Dataset):
     """SMILES with (optional) standardised property vectors; tokens are truncated to max_length."""
