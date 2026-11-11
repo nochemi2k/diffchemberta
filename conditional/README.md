@@ -50,3 +50,16 @@ Then copy `results/cfg_dit`, `results/cfg_gpt2`, `results/infill`, `results/guid
 * Infilling: fixed tokens are never changed; GPT-2 can only continue a prefix and is run in the 'prefix' layout with free length.
 * The GPT-2 baseline resolves a property only to its quantile bin (default 40 bins).
 * `LogLinearSchedule.grad` in `diffchemberta/diff_schedule.py` modifies its argument in place; `cond_train.py` passes copies.
+
+## Run order after the evaluation fixes (whitespace-SMILES invalid, fragment tokenisation, `decorated` metric) -- nothing has to be re-trained
+The two fine-tunings (steps 1a, 1b) are valid and stay. Everything below is evaluation only. Use for every model its Optuna-selected
+`--steps/--temperature/--top-k` (`--decoding` in eval_infill.py); the same scale grid for DiT and GPT-2 so that the tables are comparable.
+
+```bash
+SCALES="0 0.25 0.5 0.75 1 1.5 2 3"
+python conditional/eval_cfg.py --model-kind dit  ... --out-dir results/cfg_dit  --scales $SCALES --steps S --temperature T --top-k K
+python conditional/eval_cfg.py --model-kind gpt2 ... --out-dir results/cfg_gpt2 --scales $SCALES --temperature T --top-k K
+python conditional/eval_infill.py ... --out-dir results/infill --decoding dit-mdlm=S,T,K roberta-mdlm=S,T,K roberta-mlm-50=S,T,K gpt2=0,T,K
+# then step 4 (pilot first: --scales 0 1 3 10 30 100 --n-per-cell 200 --quantiles 0.5 0.9)
+```
+`recompute_metrics.py` re-scores an existing results folder from its samples.json (no GPU); a fresh `eval_cfg.py` run makes it unnecessary.
