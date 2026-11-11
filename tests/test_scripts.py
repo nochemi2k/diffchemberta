@@ -39,7 +39,7 @@ def env(tmp_path_factory):
     torch.save({'model_state_dict': {'_orig_mod.' + k: v for k, v in DiT(**dit).state_dict().items()}}, d / 'dit.pt')
     from transformers import GPT2Config, GPT2LMHeadModel, RobertaConfig, RobertaForMaskedLM
     torch.save({'model_state_dict': {'_orig_mod.' + k: v for k, v in RobertaForMaskedLM(RobertaConfig(**rob)).state_dict().items()}}, d / 'rob.pt')
-    GPT2LMHeadModel(GPT2Config(vocab_size=300, n_positions=300, n_embd=64, n_layer=2, n_head=4)).save_pretrained(d / 'gpt2')
+    GPT2LMHeadModel(GPT2Config(vocab_size=300, n_positions=80, n_embd=64, n_layer=2, n_head=4)).save_pretrained(d / 'gpt2')
     return d
 
 

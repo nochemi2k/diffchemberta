@@ -116,6 +116,9 @@ def sample_gpt2(
     B = prompt.shape[0]
     device = prompt.device
     use_cfg = cfg_scale != 0.0
+    n_pos = getattr(getattr(model, 'config', None), 'n_positions', None)
+    if n_pos is not None:                       # the position table of GPT-2 is finite: [prompt] + generated tokens (+ EOS) must fit
+        max_new = max(1, min(max_new, n_pos - prompt.shape[1] - 1))
 
     out_c = model(input_ids=prompt, use_cache=True)
     past_c = out_c.past_key_values

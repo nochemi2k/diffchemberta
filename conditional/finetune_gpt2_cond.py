@@ -66,7 +66,12 @@ def main():
     with open(os.path.join(a.out_dir, 'cond_config.json'), 'w') as fp:
         json.dump({'bins': bins.to_dict(), 'base_vocab': base_vocab, 'n_bins': bins.n_bins, 'props': bins.names, 'args': vars(a)}, fp, indent=2)
 
-    ds = SmilesPropertyDataset(smiles, tok, bin_ids.astype(np.float32), a.max_length)
+    # [BOS] + K condition tokens + SMILES + [EOS] must fit into the position table of the model
+    n_pos = model.config.n_positions
+    max_len = min(a.max_length, n_pos - K - 2)
+    if max_len < a.max_length:
+        print(f'n_positions = {n_pos}: SMILES are truncated to {max_len} tokens (instead of {a.max_length})', flush=True)
+    ds = SmilesPropertyDataset(smiles, tok, bin_ids.astype(np.float32), max_len)
     dl = DataLoader(ds, batch_size=a.batch_size, shuffle=True, num_workers=a.workers, drop_last=True,
                     collate_fn=partial(collate_pad, pad_id=tok.pad_id), persistent_workers=a.workers > 0)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
@@ -81,7 +86,7 @@ def main():
             drop_all = rng.random((B, 1)) < a.p_drop_all
             keep = ~(drop_all | (rng.random((B, K)) < a.p_drop_each))
             prompt = cv.prompt(bi, keep)
-            ids, am, lab = build_training_batch(toks, prompt, tok.bos_id, tok.eos_id, tok.pad_id, a.max_length)
+            ids, am, lab = build_training_batch(toks, prompt, tok.bos_id, tok.eos_id, tok.pad_id, max_len)
             ids, am, lab = ids.to(device), am.to(device), lab.to(device)
             for g in opt.param_groups:
                 g['lr'] = a.lr * min(1.0, (step + 1) / a.warmup)

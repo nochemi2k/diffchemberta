@@ -94,7 +94,7 @@ def main():
             for si, (scaf, src) in enumerate(items):
                 gen = torch.Generator(device=device).manual_seed(a.seed + si)
                 fixed = tok.encode(scaf)
-                total = len(tok.encode(src))
+                total = min(len(tok.encode(src)), a.max_length)   # RoBERTa / DiT position tables are finite
                 if lm.kind == 'gpt2':
                     pr = torch.as_tensor([[tok.bos_id] + fixed] * a.n_per_scaffold, device=device)
                     gens = sample_gpt2(lm.model, pr, tok.vocab_size, tok.eos_id, tok.pad_id, tok.bos_id, max_new=a.max_length - len(fixed),
