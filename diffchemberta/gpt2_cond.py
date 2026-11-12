@@ -38,6 +38,16 @@ class BinSpec:
             out[:, k] = np.searchsorted(self.edges[k], values[:, k], side='right')
         return out
 
+    def nearest_bins(self, targets: np.ndarray) -> np.ndarray:
+        """Bin whose representative (median) is closest to each requested target; used at generation time.
+        to_bins() is right for data, but a target lying on a bin edge (quantile targets on a quantile grid, float32 vs float64)
+        falls arbitrarily into the bin above or below it, so the prompt would ask for a value up to one bin width away."""
+        out = np.zeros(targets.shape, dtype=np.int64)
+        for k in range(targets.shape[1]):
+            reps = np.where(np.isfinite(self.reps[k]), self.reps[k], np.inf)
+            out[:, k] = np.abs(reps[None, :] - targets[:, k:k + 1]).argmin(axis=1)
+        return out
+
     def to_dict(self):
         return {'names': self.names, 'edges': [e.tolist() for e in self.edges], 'reps': [r.tolist() for r in self.reps]}
 

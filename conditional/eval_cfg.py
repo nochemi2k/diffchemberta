@@ -117,7 +117,7 @@ def main():
                                        null_logits_fn=dit_logits_fn(model, None, None, 'cuda' if use_cuda else None), cfg_scale=w, generator=gen)
                 out += decode_batch(tok, res, am)
             else:
-                bi = bins.to_bins(target_vec[None])
+                bi = bins.nearest_bins(target_vec[None])
                 keep = np.tile(keep_vec[None], (B, 1))
                 bos = torch.full((B, 1), tok.bos_id, device=device)
                 pr = torch.cat([bos, torch.as_tensor(cv.prompt(np.tile(bi, (B, 1)), keep), device=device)], 1)

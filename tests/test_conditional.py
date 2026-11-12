@@ -269,3 +269,28 @@ def test_whitespace_smiles_is_invalid():
     assert canonical_set(['CCO', 'OCC', 'CC c1ccccc1', 'xx']) == {'CCO'}
     m = distribution_metrics(['CCO', 'CC c1ccccc1', 'c1ccccc1'], {'c1ccccc1'})
     assert abs(m['validity'] - 2 / 3) < 1e-9 and abs(m['novelty'] - 0.5) < 1e-9
+
+
+def test_nearest_bins_for_targets_on_edges():
+    from diffchemberta.gpt2_cond import BinSpec
+    rng = np.random.default_rng(0)
+    v = rng.normal(size=(20000, 1))
+    bins = BinSpec.fit(['x'], v, n_bins=40)
+    reps = bins.reps[0]
+    # a target exactly on an edge: to_bins() picks the bin above, nearest_bins() the bin whose median is closer
+    for e in bins.edges[0]:
+        b = int(bins.nearest_bins(np.array([[e]]))[0, 0])
+        assert abs(reps[b] - e) <= np.nanmin(np.abs(reps - e)) + 1e-12
+    # representative values map to their own bin
+    assert (bins.nearest_bins(reps[:, None]) [:, 0] == np.arange(40)).all()
+
+
+def test_sample_keep_single_property():
+    import torch
+    from diffchemberta.cond_train import sample_keep
+    g = torch.Generator().manual_seed(0)
+    keep = sample_keep(4000, 3, 'cpu', 0.0, 0.0, g, p_single=1.0)
+    assert (keep.sum(1) == 1).all()
+    assert keep.float().mean(0).min() > 0.28           # every property is chosen about 1/3 of the time
+    g = torch.Generator().manual_seed(0)
+    assert sample_keep(1000, 3, 'cpu', 0.0, 0.0, g, p_single=0.0).all()

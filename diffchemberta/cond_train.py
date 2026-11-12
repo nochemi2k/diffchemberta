@@ -112,9 +112,17 @@ def mdlm_loss(logits: torch.Tensor, original: torch.Tensor, is_cor: torch.Tensor
 
 
 def sample_keep(B: int, K: int, device, p_drop_all: float = 0.1, p_drop_each: float = 0.1,
-                generator: typing.Optional[torch.Generator] = None) -> torch.Tensor:
+                generator: typing.Optional[torch.Generator] = None, p_single: float = 0.0) -> torch.Tensor:
     """Condition dropout for classifier-free guidance training: with probability p_drop_all every property is dropped,
-    otherwise each property is dropped independently with probability p_drop_each (so subsets of properties are learnt)."""
+    otherwise each property is dropped independently with probability p_drop_each (so subsets of properties are learnt).
+    p_single > 0: with that probability exactly ONE randomly chosen property is kept (the others are dropped), which gives
+    the single-property conditions (used at sampling time) many more training examples."""
     drop_all = torch.rand(B, 1, device=device, generator=generator) < p_drop_all
     drop_each = torch.rand(B, K, device=device, generator=generator) < p_drop_each
-    return ~(drop_all | drop_each)
+    keep = ~(drop_all | drop_each)
+    if p_single > 0.0 and K > 1:
+        single = torch.rand(B, 1, device=device, generator=generator) < p_single
+        which = torch.randint(0, K, (B,), device=device, generator=generator)
+        only = torch.nn.functional.one_hot(which, K).bool()
+        keep = torch.where(single, only, keep)
+    return keep
