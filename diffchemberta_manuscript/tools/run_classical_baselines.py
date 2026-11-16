@@ -10,7 +10,7 @@ Protocol (identical to the embedding probes)
   * fit on the training split, score on concat(val, test)
   * classification: ROC-AUC; regression: RMSE / std(y_train); multi-target datasets: mean over targets
 
-Output (../data):  probe_xgboost_classical.csv, probe_linear_classical.csv (rows 'rdkit' / 'morgan', columns = 13 tasks),
+Output (../data):  best_non_linear_roc_auc_rmse_classical.csv, best_linear_roc_auc_rmse_classical.csv (XGBoost / linear probe; rows 'rdkit' / 'morgan', columns = 13 tasks),
                    finetune_comparable_classical_xgboost.csv (test-split ROC-AUC / R2, comparable to the fine-tuning tables)
                    classical_per_target.csv (every target)
 Run:   python tools/run_classical_baselines.py [--datasets bbbp,bace,...] [--jobs 16]
@@ -141,7 +141,7 @@ def main():
     for (probe), g in agg.groupby('probe'):
         cols = [c for c in CLS + REG if c in set(g.dataset)]
         wide = g.pivot(index='features', columns='dataset', values='score')[cols]
-        wide.to_csv(os.path.join(DATA, f'probe_{probe}_classical.csv'))
+        wide.to_csv(os.path.join(DATA, {'xgboost': 'best_non_linear_roc_auc_rmse', 'linear': 'best_linear_roc_auc_rmse'}[probe] + '_classical.csv'))
         print(f'\n== {probe}\n', wide.round(3).to_string())
         if probe == 'xgboost':
             g.pivot(index='features', columns='dataset', values='test_score')[cols].to_csv(os.path.join(DATA, 'finetune_comparable_classical_xgboost.csv'))

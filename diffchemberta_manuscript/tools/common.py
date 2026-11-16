@@ -1,9 +1,10 @@
 """Shared loaders for the manuscript tooling (tables, figures, statistics).
 
-All inputs live in ../data and are copies of the project's result files:
-  probe_xgboost.csv / probe_linear.csv   frozen-embedding probing, held-out ROC-AUC / sigma-normalised RMSE
-  classification_roc_auc_test.csv, regression_r2_test.csv   fine-tuning, test split
-  generative_metrics.csv                 MOSES metrics, 'mean \\pm s.d.'
+All inputs live in ../data and are copies of the files in the repository folder ../../metrics (same file names):
+  best_non_linear_roc_auc_rmse.csv / best_linear_roc_auc_rmse.csv   frozen-embedding probing (XGBoost / linear), held-out ROC-AUC / sigma-normalised RMSE
+  best_*_roc_auc_rmse_classical.csv      the same probes on RDKit descriptors and Morgan fingerprints (tools/run_classical_baselines.py)
+  classification_roc_auc_test.csv, regression_r2_test.csv, epoch_summary.csv   fine-tuning, test split
+  all_generative_metrics_vs_test.csv     MOSES metrics, 'mean \\pm s.d.'
 """
 import os
 import re
@@ -34,6 +35,9 @@ TASK_LABEL = {'bbbp': 'BBBP', 'bace': 'BACE', 'clintox': 'ClinTox', 'tox21': 'To
               'qm7': 'QM7', 'qm8': 'QM8', 'qm9': 'QM9'}
 
 
+PROBE_FILE = {'xgboost': 'best_non_linear_roc_auc_rmse', 'linear': 'best_linear_roc_auc_rmse'}
+
+
 def _rename(df, mapping):
     df = df.rename(index=mapping)
     return df.loc[MODELS]
@@ -41,13 +45,13 @@ def _rename(df, mapping):
 
 def load_probe(kind):
     """kind in {'xgboost','linear'} -> DataFrame indexed by MODELS, columns CLS+REG."""
-    df = pd.read_csv(os.path.join(DATA, f'probe_{kind}.csv'), index_col=0)
+    df = pd.read_csv(os.path.join(DATA, PROBE_FILE[kind] + '.csv'), index_col=0)
     return _rename(df, {'roberta-15': 'mlm15', 'roberta-50': 'mlm50', 'mdlm': 'mdlm', 'dit': 'dit', 'gpt2': 'gpt2'})[CLS + REG]
 
 
 def load_classical(kind):
     """kind in {'xgboost','linear'} -> DataFrame indexed by REFS (held-out ROC-AUC / normalised RMSE, like load_probe)."""
-    df = pd.read_csv(os.path.join(DATA, f'probe_{kind}_classical.csv'), index_col=0)
+    df = pd.read_csv(os.path.join(DATA, PROBE_FILE[kind] + '_classical.csv'), index_col=0)
     return df.loc[REFS][CLS + REG]
 
 
@@ -78,7 +82,7 @@ def load_epochs():
 
 def load_generative():
     """-> (mean, std) DataFrames indexed by MODELS; columns are MOSES metric names."""
-    raw = pd.read_csv(os.path.join(DATA, 'generative_metrics.csv'), index_col=0)
+    raw = pd.read_csv(os.path.join(DATA, 'all_generative_metrics_vs_test.csv'), index_col=0)
     raw = raw.rename(index={'roberta_15': 'mlm15', 'roberta_50': 'mlm50', 'roberta_mdlm': 'mdlm', 'dit': 'dit', 'gpt2': 'gpt2'}).loc[MODELS]
     pat = re.compile(r'^\s*([-0-9.eE]+)\s*\\pm\s*([-0-9.eE]+)\s*$')
     mean = pd.DataFrame(index=raw.index, columns=raw.columns, dtype=float)

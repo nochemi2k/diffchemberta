@@ -1,5 +1,0 @@
-model,dataset,target,split,best_epoch,r2,rmse,mae,roc_auc,f1
-roberta-mlm-15,esol,measured log solubility in mols per litre,val,18,0.7922733426094055,0.418029304708251,0.30764192982862615,,
-roberta-mlm-15,esol,measured log solubility in mols per litre,test,18,0.7637516260147095,0.5029173416884545,0.3716942051792959,,
-roberta-mlm-15,bbbp,p_np,val,20,,,,0.858920581655481,0.8996763754045307
-roberta-mlm-15,bbbp,p_np,test,20,,,,0.9368712273641852,0.9261744966442953
