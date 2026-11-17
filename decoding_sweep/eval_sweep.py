@@ -14,9 +14,8 @@ import glob
 import json
 import os
 import pickle
+import csv
 import warnings
-
-import pandas as pd
 
 
 def main():
@@ -66,15 +65,29 @@ def main():
             json.dump(metrics, fp, indent=2)
         print(name, {key: round(v, 4) for key, v in metrics.items()}, flush=True)
 
-    timing = pd.read_json(os.path.join(args.run, 'timing.jsonl'), lines=True).drop_duplicates('tag', keep='last').set_index('tag')
-    rows = {}
-    for path in glob.glob(os.path.join(args.run, 'metrics', '*.json')):
-        with open(path) as fp:
-            rows[os.path.splitext(os.path.basename(path))[0]] = json.load(fp)
-    res = timing.join(pd.DataFrame.from_dict(rows, orient='index'), how='left')
-    res = res.sort_values(['steps', 'temperature', 'top_k'])
-    res.to_csv(os.path.join(args.run, 'sweep_results.csv'), index_label='tag')
-    print('wrote', os.path.join(args.run, 'sweep_results.csv'), f'({len(res)} settings)')
+    timing = {}
+    with open(os.path.join(args.run, 'timing.jsonl')) as fp:
+        for line in fp:
+            if line.strip():
+                rec = json.loads(line)
+                timing[rec['tag']] = rec  # last record of a tag wins
+    rows = []
+    for tag, rec in timing.items():
+        mpath = os.path.join(args.run, 'metrics', tag + '.json')
+        if os.path.exists(mpath):
+            with open(mpath) as fp:
+                rec = dict(rec, **json.load(fp))
+        rows.append(rec)
+    rows.sort(key=lambda r: (r['steps'], r['temperature'], r['top_k']))
+    cols = []
+    for r in rows:
+        cols += [k for k in r if k not in cols]
+    out = os.path.join(args.run, 'sweep_results.csv')
+    with open(out, 'w', newline='') as fp:
+        w = csv.DictWriter(fp, fieldnames=['tag'] + [c for c in cols if c != 'tag'], restval='')
+        w.writeheader()
+        w.writerows(rows)
+    print('wrote', out, f'({len(rows)} settings)')
 
 
 if __name__ == '__main__':
