@@ -1,3 +1,7 @@
 checkpoints
 *__pycache__*
 *.pt
+tdc_admet/emb/
+tdc_admet/raw/
+tdc_admet/__pycache__/
+decoding_sweep/runs/

@@ -65,10 +65,7 @@ def figure(df, best):
         for i, (col, label, arrow) in enumerate(rows):
             ax = axs[i, j]
             y = s[col].astype(float)
-            if col == 'sec_per_1k_mean' and 'sec_per_1k_sd' in s:
-                ax.errorbar(s[axis], y, yerr=s['sec_per_1k_sd'], color=c, lw=1.2, marker='o', ms=3, capsize=1.5)
-            else:
-                ax.plot(s[axis], y, color=c, lw=1.2, marker='o', ms=3)
+            ax.plot(s[axis], y, color=c, lw=1.2, marker='o', ms=3)  # no error bars on time: the s.d. over batches is set by the longest molecule of the batch, not by noise
             ax.axvline(best[axis], color=INK2, lw=0.7, ls='--', zorder=0)
             if scale == 'log2':
                 ax.set_xscale('log', base=2)
@@ -76,6 +73,9 @@ def figure(df, best):
                     ax.set_yscale('log')  # log-log: time linear in the number of steps = slope-1 line
             elif scale == 'log':
                 ax.set_xscale('log')
+            lim = {'unique@10000': (0.98, 1.002), 'Novelty': (0.99, 1.0005), 'sec_per_1k_mean': (0, None)}.get(col)
+            if lim and not (col == 'sec_per_1k_mean' and axis == 'steps'):  # flat panels: fixed range, so that noise in the 4th digit is not read as a trend
+                ax.set_ylim(lim[0], lim[1] if lim[1] is not None else 1.25 * float(y.max()))
             ax.grid(True, color=GRID, lw=0.5)
             ax.spines[['top', 'right']].set_visible(False)
             if j == 0:
