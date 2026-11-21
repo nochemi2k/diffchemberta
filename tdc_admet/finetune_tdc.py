@@ -89,18 +89,23 @@ def run(enc, init_state, task, seed, args):
         losses = []
         for s in range(0, len(perm), args.batch_size):
             idx = perm[s:s + args.batch_size]
-            x, m = enc.collate([ids['train'][i] for i in idx], device)
-            y = torch.tensor(y_std[idx], dtype=torch.float32, device=device)
-            with torch.autocast(device_type=torch.device(device).type, dtype=torch.bfloat16, enabled=args.amp):
-                out = model(x, m)
-            out = out.float()
-            loss = F.binary_cross_entropy_with_logits(out, y) if cls else F.mse_loss(out, y)
-            opt.zero_grad()
-            loss.backward()
+            opt.zero_grad(set_to_none=True)
+            total = 0.0
+            mb = args.micro_batch or len(idx)
+            for c in range(0, len(idx), mb):  # gradient accumulation: same effective batch, less memory
+                sub = idx[c:c + mb]
+                x, m = enc.collate([ids['train'][i] for i in sub], device)
+                y = torch.tensor(y_std[sub], dtype=torch.float32, device=device)
+                with torch.autocast(device_type=torch.device(device).type, dtype=torch.bfloat16, enabled=args.amp):
+                    out = model(x, m)
+                out = out.float()
+                loss = F.binary_cross_entropy_with_logits(out, y) if cls else F.mse_loss(out, y)
+                (loss * len(sub) / len(idx)).backward()
+                total += loss.item() * len(sub) / len(idx)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
-            losses.append(loss.item())
-        v = score(metric, val.y.values, to_pred(predict(model, enc, ids['val'], args.batch_size, device, args.amp)))
+            losses.append(total)
+        v = score(metric, val.y.values, to_pred(predict(model, enc, ids['val'], args.micro_batch or args.batch_size, device, args.amp)))
         hist['train_loss'].append(float(np.mean(losses)))
         hist['val'].append(v)
         if np.isfinite(v) and (best is None or better(v, best)):
@@ -113,9 +118,12 @@ def run(enc, init_state, task, seed, args):
     if best_state is None:  # validation score undefined in every epoch (single-class validation set): keep the last weights
         best_state = {k: t.detach().cpu().clone() for k, t in model.state_dict().items()}
     model.load_state_dict(best_state)
-    p_te = to_pred(predict(model, enc, ids['test'], args.batch_size, device, args.amp))
-    p_va = to_pred(predict(model, enc, ids['val'], args.batch_size, device, args.amp))
+    p_te = to_pred(predict(model, enc, ids['test'], args.micro_batch or args.batch_size, device, args.amp))
+    p_va = to_pred(predict(model, enc, ids['val'], args.micro_batch or args.batch_size, device, args.amp))
+    enc.zero_grad(set_to_none=True)
     del model, opt
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     return {'method': args.model, 'setting': 'finetune', 'task': task, 'seed': seed, 'metric': metric,
             'test': score(metric, test.y.values, p_te), 'val': score(metric, val.y.values, p_va),
             'best_epoch': best_epoch, 'n_epochs_run': len(hist['val']), 'stopped_early': len(hist['val']) < args.max_epochs,
@@ -134,6 +142,7 @@ def main():
     ap.add_argument('--head-lr', type=float, default=3e-4)
     ap.add_argument('--weight-decay', type=float, default=1e-3)
     ap.add_argument('--batch-size', type=int, default=256)
+    ap.add_argument('--micro-batch', type=int, default=0, help='split each batch into chunks of this size (gradient accumulation); 0 = no split')
     ap.add_argument('--max-epochs', type=int, default=50)
     ap.add_argument('--patience', type=int, default=5)
     ap.add_argument('--amp', action='store_true')
