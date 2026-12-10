@@ -1,8 +1,0 @@
-% DRAFT (not compiled): Methods paragraph on the decoding settings; move it into template.tex (Methods, "Generative evaluation")
-% in place of the red \tbc{} about the settings. Every red \tbc{} must be replaced by a measured value or removed.
-
-\subsection*{Decoding settings}
-
-Decoding hyper-parameters (number of reverse steps, temperature and top-$k$) of every generator were selected with Optuna\cite{akiba2019optuna} before the reported
-metrics were computed; the objective was the fraction of valid molecules. \tbc{search space, number of trials, number of samples per trial and the final values per model
-(see the \texttt{*\_best\_params.json} files); note that the temperature is 0.5 for all five models.}

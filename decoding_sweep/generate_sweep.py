@@ -157,7 +157,7 @@ def main():
     ap.add_argument('--checkpoint', default='checkpoints/roberta-mdlm/checkpoint_step_1000000.pt')
     ap.add_argument('--model-config', default='model_config.json')
     ap.add_argument('--tokenizer', default='checkpoints/chembl_sp_bpe.model')
-    ap.add_argument('--len-hist', default='train_lens_hist.json', help='pre-training length histogram (notebooks/train_lens_hist.json)')
+    ap.add_argument('--len-hist', default='notebooks/train_lens_hist.json', help='pre-training length histogram')
     ap.add_argument('--out', default='decoding_sweep/runs/mdlm')
     ap.add_argument('--n-samples', type=int, default=30000, help='molecules per setting')
     ap.add_argument('--batch-size', type=int, default=1000)

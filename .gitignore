@@ -1,7 +1,22 @@
-checkpoints
+# model weights (publish on Hugging Face / Zenodo); tokenisers and decoding settings stay in git
+checkpoints/*
+!checkpoints/*.model
+!checkpoints/*_best_params.json
+
+# pre-training corpus and its derived files (see README, "Data")
+data/
+
+__pycache__/
 *__pycache__*
 *.pt
+.DS_Store
+
+# large intermediate files of the TDC ADMET and decoding-sweep runs
 tdc_admet/emb/
 tdc_admet/raw/
 tdc_admet/__pycache__/
 decoding_sweep/runs/
+
+# regenerable outputs of paper_scripts/ (the submitted copies are in the two submission folders)
+paper_scripts/figures/
+paper_scripts/tables/
