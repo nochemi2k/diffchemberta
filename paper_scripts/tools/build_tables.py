@@ -14,7 +14,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def f(v, nd=3):
-    return f'{v:.{nd}f}'
+    return r'\textit{n/a}' if pd.isna(v) else f'{v:.{nd}f}'
 
 
 def write(name, text):
@@ -59,6 +59,14 @@ write('tab_probe_reg_lin.tex', score_table(pl, REG, False))
 fc, fr = load_finetune_all()
 write('tab_ft_cls.tex', score_table(fc, CLS, True))
 write('tab_ft_reg.tex', score_table(fr, REG, True))
+
+# all regression metrics: probing R2 / MAE, fine-tuning RMSE / MAE (RMSE and MAE are divided by the training-set sigma)
+for kind, short in ([('xgboost', 'xgb'), ('linear', 'lin')] if os.path.isfile(os.path.join(DATA, 'best_non_linear_r2.csv')) else []):
+    r2 = pd.concat([load_probe_reg(kind, 'r2'), load_classical_r2(kind)])
+    write(f'tab_probe_reg_r2_{short}.tex', score_table(r2, REG, True))
+    write(f'tab_probe_reg_mae_{short}.tex', score_table(load_probe_reg(kind, 'mae'), REG, False))
+write('tab_ft_reg_rmse.tex', score_table(load_finetune_reg('rmse'), REG, False))
+write('tab_ft_reg_mae.tex', score_table(load_finetune_reg('mae'), REG, False))
 
 # ---------------------------------------------------------------- generative
 gm, gs = load_generative()

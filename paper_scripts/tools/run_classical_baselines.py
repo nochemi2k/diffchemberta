@@ -7,10 +7,11 @@ Features
 Protocol (identical to the embedding probes)
   * the same random 80/10/10 splits benchmark/datasets/<name>_{train,val,test}_random.csv
   * StandardScaler + {XGBClassifier | XGBRegressor | LogisticRegression | Ridge}, library defaults, seed 42 for XGBoost
-  * fit on the training split, score on concat(val, test)
-  * classification: ROC-AUC; regression: RMSE / std(y_train); multi-target datasets: mean over targets
+  * fit on the training split, score on the TEST split only (the earlier version scored concat(val, test))
+  * classification: ROC-AUC; regression: R2, RMSE / std(y_train), MAE / std(y_train); multi-target datasets: mean over targets
 
 Output (../data):  best_non_linear_roc_auc_rmse_classical.csv, best_linear_roc_auc_rmse_classical.csv (XGBoost / linear probe; rows 'rdkit' / 'morgan', columns = 13 tasks),
+                   best_{non_linear,linear}_{r2,mae}_classical.csv (regression R2 and MAE / sigma on the test split)
                    finetune_comparable_classical_xgboost.csv (test-split ROC-AUC / R2, comparable to the fine-tuning tables)
                    classical_per_target.csv (every target)
 Run:   python tools/run_classical_baselines.py [--datasets bbbp,bace,...] [--jobs 16]
@@ -27,7 +28,7 @@ import pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Descriptors, rdFingerprintGenerator
 from sklearn.linear_model import LogisticRegression, Ridge
-from sklearn.metrics import r2_score, roc_auc_score, root_mean_squared_error
+from sklearn.metrics import mean_absolute_error, r2_score, roc_auc_score, root_mean_squared_error
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier, XGBRegressor
@@ -89,7 +90,6 @@ def run_dataset(name, kinds, pool, n_jobs):
     te = pd.read_csv(os.path.join(DS_DIR, f'{name}_test_random.csv'))
     targets = [c for c in tr.columns if c != 'smiles']
     is_cls = name in CLS
-    ev = pd.concat([va, te])
     rows = []
     for kind in kinds:
         t0 = time.time()
@@ -99,9 +99,8 @@ def run_dataset(name, kinds, pool, n_jobs):
         if kind == 'rdkit':
             Xtr, Xva, Xte = impute(Xtr, Xva, Xte)
             Xtr, Xva, Xte = Xtr.astype(np.float32), Xva.astype(np.float32), Xte.astype(np.float32)
-        Xev = np.concatenate([Xva, Xte])
         for tgt in targets:
-            ytr, yev = tr[tgt].values, ev[tgt].values
+            ytr = tr[tgt].values
             models = {
                 'xgboost': (XGBClassifier(n_jobs=n_jobs, random_state=42) if is_cls else XGBRegressor(n_jobs=n_jobs, random_state=42)),
                 'linear': (LogisticRegression() if is_cls else Ridge()),
@@ -111,15 +110,15 @@ def run_dataset(name, kinds, pool, n_jobs):
                 pipe.fit(Xtr, ytr)
                 yte = te[tgt].values
                 if is_cls:
-                    s = roc_auc_score(yev, pipe.predict_proba(Xev)[:, 1])
-                    t_ = roc_auc_score(yte, pipe.predict_proba(Xte)[:, 1])
+                    t_ = roc_auc_score(yte, pipe.predict_proba(Xte)[:, 1]) if len(np.unique(yte)) == 2 else np.nan
+                    t_rmse = t_mae = np.nan
                 else:
-                    s = root_mean_squared_error(yev, pipe.predict(Xev)) / np.std(ytr)
-                    t_ = r2_score(yte, pipe.predict(Xte))
-                # score: held-out (val+test) ROC-AUC / nRMSE, comparable to the embedding probes;
-                # test_score: test-split-only ROC-AUC / R2, comparable to the fine-tuning tables
-                rows.append(dict(dataset=name, target=tgt, features=kind, probe=mname, score=float(s), test_score=float(t_)))
-        print(f'{name:9s} {kind:7s} n_train={len(tr):6d} n_eval={len(ev):5d} targets={len(targets):2d} dim={Xtr.shape[1]} {time.time() - t0:6.1f}s', flush=True)
+                    pte = pipe.predict(Xte)
+                    t_, t_rmse, t_mae = r2_score(yte, pte), root_mean_squared_error(yte, pte) / np.std(ytr), mean_absolute_error(yte, pte) / np.std(ytr)
+                # every number is on the TEST split only: test_score = ROC-AUC (classification) / R2 (regression);
+                # test_nrmse, test_nmae = RMSE and MAE divided by the std of the training targets (regression)
+                rows.append(dict(dataset=name, target=tgt, features=kind, probe=mname, test_score=float(t_), test_nrmse=float(t_rmse), test_nmae=float(t_mae)))
+        print(f'{name:9s} {kind:7s} n_train={len(tr):6d} n_test={len(te):5d} targets={len(targets):2d} dim={Xtr.shape[1]} {time.time() - t0:6.1f}s', flush=True)
     return rows
 
 
@@ -137,15 +136,19 @@ def main():
     df = pd.DataFrame(rows)
     out = os.path.join(DATA, 'classical_per_target.csv')
     df.to_csv(out, index=False)
-    agg = df.groupby(['features', 'probe', 'dataset'])[['score', 'test_score']].mean().reset_index()
-    for (probe), g in agg.groupby('probe'):
+    tag = {'xgboost': 'non_linear', 'linear': 'linear'}
+    agg = df.groupby(['features', 'probe', 'dataset'])[['test_score', 'test_nrmse', 'test_nmae']].mean().reset_index()
+    agg['score'] = np.where(agg.dataset.isin(CLS), agg.test_score, agg.test_nrmse)  # ROC-AUC / nRMSE, like the embedding probes
+    for probe, g in agg.groupby('probe'):
         cols = [c for c in CLS + REG if c in set(g.dataset)]
         wide = g.pivot(index='features', columns='dataset', values='score')[cols]
-        wide.to_csv(os.path.join(DATA, {'xgboost': 'best_non_linear_roc_auc_rmse', 'linear': 'best_linear_roc_auc_rmse'}[probe] + '_classical.csv'))
+        wide.to_csv(os.path.join(DATA, f'best_{tag[probe]}_roc_auc_rmse_classical.csv'))
+        regcols = [c for c in REG if c in set(g.dataset)]
+        g.pivot(index='features', columns='dataset', values='test_score')[regcols].to_csv(os.path.join(DATA, f'best_{tag[probe]}_r2_classical.csv'))
+        g.pivot(index='features', columns='dataset', values='test_nmae')[regcols].to_csv(os.path.join(DATA, f'best_{tag[probe]}_mae_classical.csv'))
         print(f'\n== {probe}\n', wide.round(3).to_string())
         if probe == 'xgboost':
             g.pivot(index='features', columns='dataset', values='test_score')[cols].to_csv(os.path.join(DATA, 'finetune_comparable_classical_xgboost.csv'))
-
 
 if __name__ == '__main__':
     main()

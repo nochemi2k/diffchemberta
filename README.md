@@ -138,7 +138,7 @@ Run all scripts from the repository root.
 * **Splits.** Pre-training corpus: random split by molecule, 90 / 5 / 5 %. MoleculeNet: random 80 / 10 / 10 % (seed 42), invalid and duplicate SMILES removed.
   Multi-target datasets are treated as independent single-target problems; the score of a dataset is the mean over its targets.
 * **Frozen probing.** Mean-pooled last-layer embeddings (GPT-2 after the final layer norm), `StandardScaler`, XGBoost or logistic / ridge regression with library
-  defaults; fitted on the training split, scored on validation + test (ROC-AUC; RMSE divided by the training-target s.d.). Classical features use the same pipeline.
+  defaults; fitted on the training split, scored on the test split only (ROC-AUC; R², RMSE and MAE divided by the training-target s.d.; `benchmark/probe_test_only.py`). Classical features use the same pipeline. (The earlier notebook `benchmarking.ipynb` scored the pooled validation + test molecules; those numbers are kept in `paper_scripts/data/legacy_valtest/` only.)
 * **Fine-tuning.** Mean pooling + two-layer MLP head (512 units); AdamW, lr 1e-5 (encoder) / 3e-4 (head), weight decay 1e-3, batch 256, ≤ 50 epochs,
   early stopping (patience 5) on the validation score; test score of the best checkpoint; one seed (42) per target.
 * **Generation.** 200,000 SMILES per model at the settings in `checkpoints/*_best_params.json` (selected with Optuna to maximise validity); MOSES metrics on five random

@@ -67,6 +67,33 @@ def load_finetune_all():
     return pd.concat([c, ref[CLS]]), pd.concat([r, ref[REG]])
 
 
+def load_probe_reg(kind, metric):
+    """Regression probe metric on the test split for the learned models (rows MODELS, columns REG).
+    metric in {'r2', 'mae'} (R2; MAE/sigma_train) from extract_probe_metrics.py; GPT-2 is NaN until its raw JSONs are processed."""
+    tag = {'xgboost': 'non_linear', 'linear': 'linear'}[kind]
+    return pd.read_csv(os.path.join(DATA, f'best_{tag}_{metric}.csv'), index_col=0).reindex(MODELS)[REG]
+
+
+def load_classical_r2(kind):
+    """Test-split R2 of the classical features (rows REFS, columns REG)."""
+    d = pd.read_csv(os.path.join(DATA, 'classical_per_target.csv'))
+    d = d[(d.probe == kind) & d.dataset.isin(REG)].groupby(['features', 'dataset']).test_score.mean().unstack()
+    return d.loc[REFS][REG]
+
+
+def load_finetune_reg(metric):
+    """Fine-tuned TEST regression metric ('r2', 'rmse' = RMSE/sigma_train, 'mae' = MAE/sigma_train), mean over the targets of a dataset.
+    Read from the raw per-dataset JSON files (finetune/results_finetuned/<model>/<dataset>_random.json), which hold all targets of
+    every model (data/finetune_summary_all_targets.csv lacks ten QM9 targets of GPT-2)."""
+    import json
+    m = {'roberta-mlm-15': 'mlm15', 'roberta-mlm-50': 'mlm50', 'roberta-mdlm': 'mdlm', 'dit-mdlm': 'dit', 'gpt2': 'gpt2'}
+    root = os.path.join(HERE, '..', '..', 'finetune', 'results_finetuned')
+    out = {}
+    for name, short in m.items():
+        out[short] = {t: float(np.mean([v['test'][metric] for v in json.load(open(os.path.join(root, name, f'{t}_random.json'))).values()])) for t in REG}
+    return pd.DataFrame(out).T.loc[MODELS][REG]
+
+
 def load_finetune():
     c = pd.read_csv(os.path.join(DATA, 'classification_roc_auc_test.csv'), index_col=0)
     r = pd.read_csv(os.path.join(DATA, 'regression_r2_test.csv'), index_col=0)
