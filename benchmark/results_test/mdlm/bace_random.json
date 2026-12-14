@@ -1,0 +1,33 @@
+{
+ "val": {
+  "LogisticRegression": {
+   "Class": {
+    "f1": 0.7172413793103448,
+    "roc_auc": 0.8213149522799575
+   }
+  },
+  "XGBClassifier": {
+   "Class": {
+    "f1": 0.762589928057554,
+    "roc_auc": 0.8352774832096147
+   }
+  }
+ },
+ "test": {
+  "LogisticRegression": {
+   "Class": {
+    "f1": 0.7121212121212119,
+    "roc_auc": 0.8529616724738676
+   }
+  },
+  "XGBClassifier": {
+   "Class": {
+    "f1": 0.7971014492753622,
+    "roc_auc": 0.9036585365853659
+   }
+  }
+ },
+ "n_train": 1210,
+ "n_val": 151,
+ "n_test": 152
+}

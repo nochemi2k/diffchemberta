@@ -1,18 +1,15 @@
 """Frozen-embedding probing of the five models on the MoleculeNet random splits, metrics on the TEST split only.
 
-Why this script exists: the original notebook (notebooks/benchmarking.ipynb) evaluated the final probe on the concatenation
-validation + test ("External validation and test metrics"), so every number in best_*_roc_auc_rmse.csv is a val+test number.
-Here the same protocol is kept (mean-pooled last-layer embeddings, StandardScaler + LogisticRegression/XGBClassifier or
-Ridge/XGBRegressor with library defaults, fit on the train split) but val and test are scored separately and nothing is selected on test.
-RMSE and MAE are divided by the standard deviation of the training targets (population std, as in the notebook).
+Protocol: mean-pooled last-layer embeddings, StandardScaler + LogisticRegression/XGBClassifier or Ridge/XGBRegressor with
+library defaults, fit on the train split; validation and test are scored separately and nothing is selected on test.
+RMSE and MAE are divided by the standard deviation of the training targets (population std).
 A target whose test split has a single class has no ROC-AUC: it is skipped for that target (and reported in 'n_targets').
 
 Output: benchmark/results_test/<model>/<task>_random.json
     {"val": {<estimator>: {<target>: {metric: value}}}, "test": {...}, "n_train", "n_val", "n_test"}
 
-Run on the GPU server from the repository root (about as long as the original probing; one model at a time is fine):
+Run on a GPU machine from the repository root (one model at a time is fine):
     python benchmark/probe_test_only.py --models mlm15,mlm50,mdlm,dit,gpt2 --n-jobs 32
-For the DiT checkpoint-stability analysis add  --dit-steps 200000,400000,600000,800000  (the 1,000,000 step is the main DiT run).
 Resumable: finished (model, task) pairs are skipped.
 """
 import argparse

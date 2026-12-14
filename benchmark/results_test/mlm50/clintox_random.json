@@ -1,0 +1,49 @@
+{
+ "val": {
+  "LogisticRegression": {
+   "FDA_APPROVED": {
+    "f1": 0.9819494584837546,
+    "roc_auc": 0.9630010277492291
+   },
+   "CT_TOX": {
+    "f1": 0.5,
+    "roc_auc": 0.8849502487562189
+   }
+  },
+  "XGBClassifier": {
+   "FDA_APPROVED": {
+    "f1": 0.9857142857142858,
+    "roc_auc": 0.9445015416238438
+   },
+   "CT_TOX": {
+    "f1": 0.125,
+    "roc_auc": 0.7717661691542289
+   }
+  }
+ },
+ "test": {
+  "LogisticRegression": {
+   "FDA_APPROVED": {
+    "f1": 0.9611307420494699,
+    "roc_auc": 0.7482269503546098
+   },
+   "CT_TOX": {
+    "f1": 0.0,
+    "roc_auc": 0.7464028776978416
+   }
+  },
+  "XGBClassifier": {
+   "FDA_APPROVED": {
+    "f1": 0.972027972027972,
+    "roc_auc": 0.793144208037825
+   },
+   "CT_TOX": {
+    "f1": 0.0,
+    "roc_auc": 0.7464028776978417
+   }
+  }
+ },
+ "n_train": 1168,
+ "n_val": 146,
+ "n_test": 147
+}

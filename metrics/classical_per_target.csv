@@ -1,0 +1,373 @@
+dataset,target,features,probe,test_score,test_nrmse,test_nmae
+bbbp,p_np,rdkit,xgboost,0.9625251509054327,,
+bbbp,p_np,rdkit,linear,0.931715291750503,,
+bbbp,p_np,morgan,xgboost,0.9234154929577465,,
+bbbp,p_np,morgan,linear,0.938128772635815,,
+bace,Class,rdkit,xgboost,0.8566202090592334,,
+bace,Class,rdkit,linear,0.8242160278745645,,
+bace,Class,morgan,xgboost,0.8719512195121951,,
+bace,Class,morgan,linear,0.8170731707317074,,
+clintox,FDA_APPROVED,rdkit,xgboost,0.921985815602837,,
+clintox,FDA_APPROVED,rdkit,linear,0.9326241134751773,,
+clintox,CT_TOX,rdkit,xgboost,0.8884892086330936,,
+clintox,CT_TOX,rdkit,linear,0.8516187050359713,,
+clintox,FDA_APPROVED,morgan,xgboost,0.8380614657210401,,
+clintox,FDA_APPROVED,morgan,linear,0.9078014184397163,,
+clintox,CT_TOX,morgan,xgboost,0.8309352517985612,,
+clintox,CT_TOX,morgan,linear,0.7544964028776978,,
+tox21,NR-AR,rdkit,xgboost,0.7332129113327575,,
+tox21,NR-AR,rdkit,linear,0.7874420796355925,,
+tox21,NR-AR-LBD,rdkit,xgboost,0.9256173153134845,,
+tox21,NR-AR-LBD,rdkit,linear,0.869474646885479,,
+tox21,NR-AhR,rdkit,xgboost,0.870585574614662,,
+tox21,NR-AhR,rdkit,linear,0.8611217424585088,,
+tox21,NR-Aromatase,rdkit,xgboost,0.7665782493368701,,
+tox21,NR-Aromatase,rdkit,linear,0.7231318027988658,,
+tox21,NR-ER,rdkit,xgboost,0.7635028248587571,,
+tox21,NR-ER,rdkit,linear,0.7276271186440679,,
+tox21,NR-ER-LBD,rdkit,xgboost,0.7993802567507747,,
+tox21,NR-ER-LBD,rdkit,linear,0.7770252324037186,,
+tox21,NR-PPAR-gamma,rdkit,xgboost,0.8167029774872913,,
+tox21,NR-PPAR-gamma,rdkit,linear,0.6725490196078431,,
+tox21,SR-ARE,rdkit,xgboost,0.748279855575993,,
+tox21,SR-ARE,rdkit,linear,0.6610123305402277,,
+tox21,SR-ATAD5,rdkit,xgboost,0.8585224274406332,,
+tox21,SR-ATAD5,rdkit,linear,0.8191029023746701,,
+tox21,SR-HSE,rdkit,xgboost,0.7498884426595269,,
+tox21,SR-HSE,rdkit,linear,0.7602260895433586,,
+tox21,SR-MMP,rdkit,xgboost,0.8551492931695072,,
+tox21,SR-MMP,rdkit,linear,0.8257861012022724,,
+tox21,SR-p53,rdkit,xgboost,0.8336779707747449,,
+tox21,SR-p53,rdkit,linear,0.8095188861317892,,
+tox21,NR-AR,morgan,xgboost,0.7160724102725202,,
+tox21,NR-AR,morgan,linear,0.7015236000942434,,
+tox21,NR-AR-LBD,morgan,xgboost,0.8725993293364496,,
+tox21,NR-AR-LBD,morgan,linear,0.885123463062697,,
+tox21,NR-AhR,morgan,xgboost,0.8259629101283881,,
+tox21,NR-AhR,morgan,linear,0.7520441181587281,,
+tox21,NR-Aromatase,morgan,xgboost,0.7280709777737127,,
+tox21,NR-Aromatase,morgan,linear,0.6692124759901217,,
+tox21,NR-ER,morgan,xgboost,0.700216572504708,,
+tox21,NR-ER,morgan,linear,0.6661770244821091,,
+tox21,NR-ER-LBD,morgan,xgboost,0.7753209384683487,,
+tox21,NR-ER-LBD,morgan,linear,0.7068614431164232,,
+tox21,NR-PPAR-gamma,morgan,xgboost,0.7732752360203341,,
+tox21,NR-PPAR-gamma,morgan,linear,0.796078431372549,,
+tox21,SR-ARE,morgan,xgboost,0.7109987056338988,,
+tox21,SR-ARE,morgan,linear,0.6242250834525512,,
+tox21,SR-ATAD5,morgan,xgboost,0.7469129287598945,,
+tox21,SR-ATAD5,morgan,linear,0.7069129287598944,,
+tox21,SR-HSE,morgan,xgboost,0.7078499181912836,,
+tox21,SR-HSE,morgan,linear,0.6742153800386732,,
+tox21,SR-MMP,morgan,xgboost,0.7906179812392654,,
+tox21,SR-MMP,morgan,linear,0.7489430572070288,,
+tox21,SR-p53,morgan,xgboost,0.8583712434518885,,
+tox21,SR-p53,morgan,linear,0.8205128205128205,,
+sider,Hepatobiliary disorders,rdkit,xgboost,0.6572659616137877,,
+sider,Hepatobiliary disorders,rdkit,linear,0.5734430082256169,,
+sider,Metabolism and nutrition disorders,rdkit,xgboost,0.5704775022956841,,
+sider,Metabolism and nutrition disorders,rdkit,linear,0.5176767676767677,,
+sider,Product issues,rdkit,xgboost,0.5881294964028777,,
+sider,Product issues,rdkit,linear,0.5197841726618705,,
+sider,Eye disorders,rdkit,xgboost,0.6927784577723378,,
+sider,Eye disorders,rdkit,linear,0.6083231334149327,,
+sider,Investigations,rdkit,xgboost,0.5982905982905984,,
+sider,Investigations,rdkit,linear,0.6071663379355687,,
+sider,Musculoskeletal and connective tissue disorders,rdkit,xgboost,0.6413533834586467,,
+sider,Musculoskeletal and connective tissue disorders,rdkit,linear,0.6721804511278194,,
+sider,Gastrointestinal disorders,rdkit,xgboost,0.6549586776859504,,
+sider,Gastrointestinal disorders,rdkit,linear,0.4944903581267218,,
+sider,Social circumstances,rdkit,xgboost,0.6232156273478587,,
+sider,Social circumstances,rdkit,linear,0.6870773854244929,,
+sider,Immune system disorders,rdkit,xgboost,0.5918273645546372,,
+sider,Immune system disorders,rdkit,linear,0.5078053259871441,,
+sider,Reproductive system and breast disorders,rdkit,xgboost,0.728790259230165,,
+sider,Reproductive system and breast disorders,rdkit,linear,0.6967792615868027,,
+sider,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",rdkit,xgboost,0.7884297520661158,,
+sider,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",rdkit,linear,0.6581267217630854,,
+sider,General disorders and administration site conditions,rdkit,xgboost,0.4472455648926237,,
+sider,General disorders and administration site conditions,rdkit,linear,0.4290382819794585,,
+sider,Endocrine disorders,rdkit,xgboost,0.6487326637972262,,
+sider,Endocrine disorders,rdkit,linear,0.6224294595887135,,
+sider,Surgical and medical procedures,rdkit,xgboost,0.6295518207282913,,
+sider,Surgical and medical procedures,rdkit,linear,0.6425070028011204,,
+sider,Vascular disorders,rdkit,xgboost,0.6886243386243386,,
+sider,Vascular disorders,rdkit,linear,0.5968253968253967,,
+sider,Blood and lymphatic system disorders,rdkit,xgboost,0.6885310290652003,,
+sider,Blood and lymphatic system disorders,rdkit,linear,0.6133150039277299,,
+sider,Skin and subcutaneous tissue disorders,rdkit,xgboost,0.46222410865874364,,
+sider,Skin and subcutaneous tissue disorders,rdkit,linear,0.35696095076400675,,
+sider,"Congenital, familial and genetic disorders",rdkit,xgboost,0.5606960950764007,,
+sider,"Congenital, familial and genetic disorders",rdkit,linear,0.6307300509337861,,
+sider,Infections and infestations,rdkit,xgboost,0.5915829746532759,,
+sider,Infections and infestations,rdkit,linear,0.6269727403156384,,
+sider,"Respiratory, thoracic and mediastinal disorders",rdkit,xgboost,0.6425293217746049,,
+sider,"Respiratory, thoracic and mediastinal disorders",rdkit,linear,0.5678225395206526,,
+sider,Psychiatric disorders,rdkit,xgboost,0.5944174757281553,,
+sider,Psychiatric disorders,rdkit,linear,0.5883495145631068,,
+sider,Renal and urinary disorders,rdkit,xgboost,0.635005973715651,,
+sider,Renal and urinary disorders,rdkit,linear,0.6077260055754679,,
+sider,"Pregnancy, puerperium and perinatal conditions",rdkit,xgboost,0.634453781512605,,
+sider,"Pregnancy, puerperium and perinatal conditions",rdkit,linear,0.6517273576097106,,
+sider,Ear and labyrinth disorders,rdkit,xgboost,0.6515873015873016,,
+sider,Ear and labyrinth disorders,rdkit,linear,0.6218253968253968,,
+sider,Cardiac disorders,rdkit,xgboost,0.6900493052442851,,
+sider,Cardiac disorders,rdkit,linear,0.6577767817122366,,
+sider,Nervous system disorders,rdkit,xgboost,0.5671875000000001,,
+sider,Nervous system disorders,rdkit,linear,0.6557291666666667,,
+sider,"Injury, poisoning and procedural complications",rdkit,xgboost,0.6021505376344085,,
+sider,"Injury, poisoning and procedural complications",rdkit,linear,0.575268817204301,,
+sider,Hepatobiliary disorders,morgan,xgboost,0.6556991774383079,,
+sider,Hepatobiliary disorders,morgan,linear,0.6386603995299649,,
+sider,Metabolism and nutrition disorders,morgan,xgboost,0.5752984389348026,,
+sider,Metabolism and nutrition disorders,morgan,linear,0.5550964187327825,,
+sider,Product issues,morgan,xgboost,0.5341726618705036,,
+sider,Product issues,morgan,linear,0.32014388489208634,,
+sider,Eye disorders,morgan,xgboost,0.6411668706650346,,
+sider,Eye disorders,morgan,linear,0.6154630762953897,,
+sider,Investigations,morgan,xgboost,0.6623931623931624,,
+sider,Investigations,morgan,linear,0.6571334648257725,,
+sider,Musculoskeletal and connective tissue disorders,morgan,xgboost,0.6592731829573936,,
+sider,Musculoskeletal and connective tissue disorders,morgan,linear,0.6037593984962406,,
+sider,Gastrointestinal disorders,morgan,xgboost,0.684573002754821,,
+sider,Gastrointestinal disorders,morgan,linear,0.5736914600550964,,
+sider,Social circumstances,morgan,xgboost,0.649511645379414,,
+sider,Social circumstances,morgan,linear,0.6051840721262209,,
+sider,Immune system disorders,morgan,xgboost,0.515840220385675,,
+sider,Immune system disorders,morgan,linear,0.5707070707070706,,
+sider,Reproductive system and breast disorders,morgan,xgboost,0.7488216810683425,,
+sider,Reproductive system and breast disorders,morgan,linear,0.6847996857816183,,
+sider,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",morgan,xgboost,0.7130853994490358,,
+sider,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",morgan,linear,0.6542699724517907,,
+sider,General disorders and administration site conditions,morgan,xgboost,0.5564892623716153,,
+sider,General disorders and administration site conditions,morgan,linear,0.5252100840336135,,
+sider,Endocrine disorders,morgan,xgboost,0.6853180296508847,,
+sider,Endocrine disorders,morgan,linear,0.6322333811573411,,
+sider,Surgical and medical procedures,morgan,xgboost,0.5661764705882353,,
+sider,Surgical and medical procedures,morgan,linear,0.6113445378151261,,
+sider,Vascular disorders,morgan,xgboost,0.6253968253968253,,
+sider,Vascular disorders,morgan,linear,0.6343915343915344,,
+sider,Blood and lymphatic system disorders,morgan,xgboost,0.6243126472898666,,
+sider,Blood and lymphatic system disorders,morgan,linear,0.6135113904163394,,
+sider,Skin and subcutaneous tissue disorders,morgan,xgboost,0.5265280135823429,,
+sider,Skin and subcutaneous tissue disorders,morgan,linear,0.5008488964346349,,
+sider,"Congenital, familial and genetic disorders",morgan,xgboost,0.6307300509337861,,
+sider,"Congenital, familial and genetic disorders",morgan,linear,0.4847198641765704,,
+sider,Infections and infestations,morgan,xgboost,0.5877570540411287,,
+sider,Infections and infestations,morgan,linear,0.5901482544237207,,
+sider,"Respiratory, thoracic and mediastinal disorders",morgan,xgboost,0.6874043855175931,,
+sider,"Respiratory, thoracic and mediastinal disorders",morgan,linear,0.6073431922488526,,
+sider,Psychiatric disorders,morgan,xgboost,0.6620145631067961,,
+sider,Psychiatric disorders,morgan,linear,0.5878640776699029,,
+sider,Renal and urinary disorders,morgan,xgboost,0.6489446435682995,,
+sider,Renal and urinary disorders,morgan,linear,0.5886101154918358,,
+sider,"Pregnancy, puerperium and perinatal conditions",morgan,xgboost,0.6844070961718021,,
+sider,"Pregnancy, puerperium and perinatal conditions",morgan,linear,0.6713352007469655,,
+sider,Ear and labyrinth disorders,morgan,xgboost,0.6009920634920635,,
+sider,Ear and labyrinth disorders,morgan,linear,0.6005952380952381,,
+sider,Cardiac disorders,morgan,xgboost,0.7245629762438368,,
+sider,Cardiac disorders,morgan,linear,0.6662931420887495,,
+sider,Nervous system disorders,morgan,xgboost,0.6885416666666667,,
+sider,Nervous system disorders,morgan,linear,0.6828125,,
+sider,"Injury, poisoning and procedural complications",morgan,xgboost,0.6888172043010752,,
+sider,"Injury, poisoning and procedural complications",morgan,linear,0.5991397849462365,,
+hiv,HIV_active,rdkit,xgboost,0.802026800889863,,
+hiv,HIV_active,rdkit,linear,0.7596040896950448,,
+hiv,HIV_active,morgan,xgboost,0.830780828570116,,
+hiv,HIV_active,morgan,linear,0.8192014529179765,,
+muv,MUV-466,rdkit,xgboost,0.9701332187365707,,
+muv,MUV-466,rdkit,linear,0.8533519553072626,,
+muv,MUV-548,rdkit,xgboost,0.9422353573347663,,
+muv,MUV-548,rdkit,linear,0.9688070929607738,,
+muv,MUV-600,rdkit,xgboost,0.6879634605051047,,
+muv,MUV-600,rdkit,linear,0.8433100483610962,,
+muv,MUV-644,rdkit,xgboost,0.9405401533061107,,
+muv,MUV-644,rdkit,linear,0.9311913460849631,,
+muv,MUV-652,rdkit,xgboost,0.7079303675048356,,
+muv,MUV-652,rdkit,linear,0.9470234257468301,,
+muv,MUV-689,rdkit,xgboost,0.6593595529765742,,
+muv,MUV-689,rdkit,linear,0.7221147646679561,,
+muv,MUV-692,rdkit,xgboost,0.7065018807092961,,
+muv,MUV-692,rdkit,linear,0.7965609887157443,,
+muv,MUV-712,rdkit,xgboost,0.9837773957885689,,
+muv,MUV-712,rdkit,linear,0.9997851310700473,,
+muv,MUV-713,rdkit,xgboost,0.6793081220455521,,
+muv,MUV-713,rdkit,linear,0.36935969058874085,,
+muv,MUV-733,rdkit,xgboost,,,
+muv,MUV-733,rdkit,linear,,,
+muv,MUV-737,rdkit,xgboost,0.9014182873106265,,
+muv,MUV-737,rdkit,linear,0.9560545825722574,,
+muv,MUV-810,rdkit,xgboost,0.859230603911455,,
+muv,MUV-810,rdkit,linear,0.8792177090049431,,
+muv,MUV-832,rdkit,xgboost,0.8937244788308617,,
+muv,MUV-832,rdkit,linear,0.955405114979583,,
+muv,MUV-846,rdkit,xgboost,0.7338025142365961,,
+muv,MUV-846,rdkit,linear,0.9807671644998389,,
+muv,MUV-852,rdkit,xgboost,0.9191295002686727,,
+muv,MUV-852,rdkit,linear,0.9562332079527136,,
+muv,MUV-858,rdkit,xgboost,0.9390846583584014,,
+muv,MUV-858,rdkit,linear,0.836377309840997,,
+muv,MUV-859,rdkit,xgboost,,,
+muv,MUV-859,rdkit,linear,,,
+muv,MUV-466,morgan,xgboost,0.8645251396648045,,
+muv,MUV-466,morgan,linear,0.9856037816931672,,
+muv,MUV-548,morgan,xgboost,0.9863245566899517,,
+muv,MUV-548,morgan,linear,0.9647232670607199,,
+muv,MUV-600,morgan,xgboost,0.650752283718431,,
+muv,MUV-600,morgan,linear,0.6275389575497045,,
+muv,MUV-644,morgan,xgboost,0.9851350383265277,,
+muv,MUV-644,morgan,linear,0.9484920123217996,,
+muv,MUV-652,morgan,xgboost,0.9268214055448097,,
+muv,MUV-652,morgan,linear,0.9418296439573034,,
+muv,MUV-689,morgan,xgboost,0.7985529049358837,,
+muv,MUV-689,morgan,linear,0.8682928576545598,,
+muv,MUV-692,morgan,xgboost,0.6234819989253089,,
+muv,MUV-692,morgan,linear,0.8654755507791511,,
+muv,MUV-712,morgan,xgboost,0.9926944563816071,,
+muv,MUV-712,morgan,linear,0.9902234636871508,,
+muv,MUV-713,morgan,xgboost,0.19348947142243234,,
+muv,MUV-713,morgan,linear,0.5024709926944564,,
+muv,MUV-733,morgan,xgboost,,,
+muv,MUV-733,morgan,linear,,,
+muv,MUV-737,morgan,xgboost,0.9213495218652628,,
+muv,MUV-737,morgan,linear,0.7939185559256473,,
+muv,MUV-810,morgan,xgboost,0.9567662440002865,,
+muv,MUV-810,morgan,linear,0.7461852568235546,,
+muv,MUV-832,morgan,xgboost,0.9929794397879503,,
+muv,MUV-832,morgan,linear,0.9437280607493373,,
+muv,MUV-846,morgan,xgboost,0.9867304179649725,,
+muv,MUV-846,morgan,linear,0.9466530568389384,,
+muv,MUV-852,morgan,xgboost,0.7990327780763031,,
+muv,MUV-852,morgan,linear,0.7598334228909188,,
+muv,MUV-858,morgan,xgboost,0.6421357971637301,,
+muv,MUV-858,morgan,linear,0.899763644177052,,
+muv,MUV-859,morgan,xgboost,,,
+muv,MUV-859,morgan,linear,,,
+esol,measured log solubility in mols per litre,rdkit,xgboost,0.9092934542822961,0.3116244105217301,0.22306224543111933
+esol,measured log solubility in mols per litre,rdkit,linear,0.8948163994180403,0.3355723523958159,0.2384890548307969
+esol,measured log solubility in mols per litre,morgan,xgboost,0.7174860027191587,0.5499613137645417,0.3987428142381036
+esol,measured log solubility in mols per litre,morgan,linear,0.1247760697352922,0.9679919542084141,0.7129775675437414
+freesolv,expt,rdkit,xgboost,0.8734827192114627,0.30669565506128527,0.17248445530539364
+freesolv,expt,rdkit,linear,0.8665333301876312,0.3150062067253551,0.1680643605706249
+freesolv,expt,morgan,xgboost,0.8189261086260105,0.3669109021501345,0.26670052130576377
+freesolv,expt,morgan,linear,0.7029296673574268,0.4699615636333282,0.33964232931787336
+lipo,exp,rdkit,xgboost,0.672165692237874,0.5781472198159386,0.4245372067189512
+lipo,exp,rdkit,linear,0.5498127200523228,0.6774977406979421,0.5398554122099382
+lipo,exp,morgan,xgboost,0.5713753347644641,0.6610736104746301,0.4976549829169107
+lipo,exp,morgan,linear,-0.0469352295779375,1.033168480528811,0.7545898291560272
+qm7,u0_atom,rdkit,xgboost,0.23887829146687156,0.8950132512690764,0.7181274638918754
+qm7,u0_atom,rdkit,linear,0.26625335105645165,0.8787705140062814,0.6993743035950788
+qm7,u0_atom,morgan,xgboost,0.0545760463854289,0.9975064479543205,0.7866201440241714
+qm7,u0_atom,morgan,linear,-0.38495708622844615,1.2073149244051329,0.9721636874876971
+qm8,E1-CC2,rdkit,xgboost,0.22616849336765832,0.876213908087803,0.6790139521307664
+qm8,E1-CC2,rdkit,linear,0.1141587766061325,0.9374861960880235,0.7546137318192867
+qm8,E2-CC2,rdkit,xgboost,0.3772733511329549,0.7996337699362617,0.5996131302128997
+qm8,E2-CC2,rdkit,linear,0.20966388677882886,0.9008413539236924,0.698184772751086
+qm8,f1-CC2,rdkit,xgboost,0.3268704077495176,0.8427451980809704,0.4612059972613686
+qm8,f1-CC2,rdkit,linear,0.15313564940718583,0.9452656372545489,0.534793354245008
+qm8,f2-CC2,rdkit,xgboost,0.06714812688544625,0.9926843850718371,0.6547303778719746
+qm8,f2-CC2,rdkit,linear,0.06994336263089451,0.991196009104221,0.6681558519451537
+qm8,E1-PBE0,rdkit,xgboost,0.2509193687253254,0.8662652495570391,0.6695378083804913
+qm8,E1-PBE0,rdkit,linear,0.11885215530378135,0.9395307541309016,0.7517873241289639
+qm8,E2-PBE0,rdkit,xgboost,0.39491985982397426,0.7817753270248092,0.6029845874502938
+qm8,E2-PBE0,rdkit,linear,0.18501478297687013,0.907298882699104,0.7144156078188011
+qm8,f1-PBE0,rdkit,xgboost,0.3786995476297925,0.7968560065511743,0.4421767985721991
+qm8,f1-PBE0,rdkit,linear,0.181193085758656,0.9147865410740509,0.5314570571563192
+qm8,f2-PBE0,rdkit,xgboost,0.006774849390949411,0.9938172977337638,0.643002965662884
+qm8,f2-PBE0,rdkit,linear,0.02985479067359398,0.9822025766249493,0.6496311659873446
+qm8,E1-PBE0.1,rdkit,xgboost,0.2509193687253254,0.8662652495570391,0.6695378083804913
+qm8,E1-PBE0.1,rdkit,linear,0.11885215530378135,0.9395307541309016,0.7517873241289639
+qm8,E2-PBE0.1,rdkit,xgboost,0.39491985982397426,0.7817753270248092,0.6029845874502938
+qm8,E2-PBE0.1,rdkit,linear,0.18501478297687013,0.907298882699104,0.7144156078188011
+qm8,f1-PBE0.1,rdkit,xgboost,0.3786995476297925,0.7968560065511743,0.4421767985721991
+qm8,f1-PBE0.1,rdkit,linear,0.181193085758656,0.9147865410740509,0.5314570571563192
+qm8,f2-PBE0.1,rdkit,xgboost,0.006774849390949411,0.9938172977337638,0.643002965662884
+qm8,f2-PBE0.1,rdkit,linear,0.02985479067359398,0.9822025766249493,0.6496311659873446
+qm8,E1-CAM,rdkit,xgboost,0.2588395194903462,0.8602793230281558,0.6633039462424678
+qm8,E1-CAM,rdkit,linear,0.112865695353081,0.9411916037587744,0.7541995356642599
+qm8,E2-CAM,rdkit,xgboost,0.41777332298783143,0.7704956235307607,0.5921633344010071
+qm8,E2-CAM,rdkit,linear,0.2053604950315553,0.9001382192929218,0.7068086493506329
+qm8,f1-CAM,rdkit,xgboost,0.3242716639029046,0.8311246817329438,0.4734741566187421
+qm8,f1-CAM,rdkit,linear,0.16035571270427418,0.926462366878876,0.5427366634823717
+qm8,f2-CAM,rdkit,xgboost,0.09544906877486026,0.9511162799453532,0.6326818475001137
+qm8,f2-CAM,rdkit,linear,0.07111475614133189,0.9638248841450983,0.6543764253078803
+qm8,E1-CC2,morgan,xgboost,0.12697490703655478,0.9306798296682361,0.7462230448104497
+qm8,E1-CC2,morgan,linear,0.05029257239410578,0.9706929058916466,0.7765904607522953
+qm8,E2-CC2,morgan,xgboost,0.24060727751788302,0.8830303215051558,0.6774697078866903
+qm8,E2-CC2,morgan,linear,0.17254488126383238,0.9217531377713809,0.716310571568151
+qm8,f1-CC2,morgan,xgboost,0.20232779098495612,0.9174009289972926,0.5006755154295246
+qm8,f1-CC2,morgan,linear,0.08040848348429319,0.985018580970804,0.6038740371490172
+qm8,f2-CC2,morgan,xgboost,0.06322922588795366,0.9947673281373715,0.6578510862549474
+qm8,f2-CC2,morgan,linear,-0.02185509083299131,1.0389616158875166,0.7238963358852818
+qm8,E1-PBE0,morgan,xgboost,0.13443604005118748,0.9311854718279713,0.7421742613387534
+qm8,E1-PBE0,morgan,linear,0.05334458509998441,0.9738287024651012,0.7836743072892893
+qm8,E2-PBE0,morgan,xgboost,0.23012976386847772,0.8818287935658368,0.69868645557916
+qm8,E2-PBE0,morgan,linear,0.1341723858064311,0.9351714224034768,0.7434267710490738
+qm8,f1-PBE0,morgan,xgboost,0.18631696475988613,0.9119198020390726,0.5003705220541905
+qm8,f1-PBE0,morgan,linear,0.11625730196587325,0.9503682850167834,0.6010802416322397
+qm8,f2-PBE0,morgan,xgboost,0.03540782378052143,0.9793875182986365,0.6338520025165149
+qm8,f2-PBE0,morgan,linear,-0.05682035655074702,1.0251402426799932,0.6951253493876648
+qm8,E1-PBE0.1,morgan,xgboost,0.13443604005118748,0.9311854718279713,0.7421742613387534
+qm8,E1-PBE0.1,morgan,linear,0.05334458509998441,0.9738287024651012,0.7836743072892893
+qm8,E2-PBE0.1,morgan,xgboost,0.23012976386847772,0.8818287935658368,0.69868645557916
+qm8,E2-PBE0.1,morgan,linear,0.1341723858064311,0.9351714224034768,0.7434267710490738
+qm8,f1-PBE0.1,morgan,xgboost,0.18631696475988613,0.9119198020390726,0.5003705220541905
+qm8,f1-PBE0.1,morgan,linear,0.11625730196587325,0.9503682850167834,0.6010802416322397
+qm8,f2-PBE0.1,morgan,xgboost,0.03540782378052143,0.9793875182986365,0.6338520025165149
+qm8,f2-PBE0.1,morgan,linear,-0.05682035655074702,1.0251402426799932,0.6951253493876648
+qm8,E1-CAM,morgan,xgboost,0.14219713850846238,0.9255014486995023,0.7406654342488619
+qm8,E1-CAM,morgan,linear,0.05017807230741678,0.9738777716120901,0.7805551917565048
+qm8,E2-CAM,morgan,xgboost,0.24060973457195345,0.8799472509091706,0.6936109904299307
+qm8,E2-CAM,morgan,linear,0.16228782939194353,0.924211862593246,0.7304245716109933
+qm8,f1-CAM,morgan,xgboost,0.2304390544287621,0.8869550768172515,0.4976359154669426
+qm8,f1-CAM,morgan,linear,0.11443216753187402,0.9514610855762148,0.5997362256420724
+qm8,f2-CAM,morgan,xgboost,0.08351568642966556,0.9573695734942048,0.6373414181698268
+qm8,f2-CAM,morgan,linear,-0.040761829821570394,1.020217528370546,0.7095460901616744
+qm9,mu,rdkit,xgboost,0.028066410877070402,0.9941462131198399,0.7679144435591175
+qm9,mu,rdkit,linear,0.0008624840557559521,1.0079630223987868,0.7860183288744332
+qm9,alpha,rdkit,xgboost,0.3223413863238689,0.8230590916777124,0.6402206956239576
+qm9,alpha,rdkit,linear,0.0372728292025678,0.9810183920507135,0.762622570679076
+qm9,homo,rdkit,xgboost,0.22439668242837074,0.8977453307489432,0.6604782209057608
+qm9,homo,rdkit,linear,0.03238873021408961,1.0027294838459144,0.7335776007380906
+qm9,lumo,rdkit,xgboost,0.17866855054222086,0.9140248031487488,0.7516459282327621
+qm9,lumo,rdkit,linear,0.013261500901696976,1.0018432842101925,0.828173988510545
+qm9,gap,rdkit,xgboost,0.2019817225651166,0.8987478953403651,0.7242266020098678
+qm9,gap,rdkit,linear,0.026214021398959786,0.9928033311068198,0.8204465962026407
+qm9,r2,rdkit,xgboost,0.4543300004105406,0.7359169363878441,0.5562359563096653
+qm9,r2,rdkit,linear,0.04529911997930358,0.9734136246276844,0.7481724713000196
+qm9,zpve,rdkit,xgboost,0.2528861709546838,0.8649566446349464,0.683693076373029
+qm9,zpve,rdkit,linear,0.02668418978077325,0.9872515872630185,0.787172203801366
+qm9,cv,rdkit,xgboost,0.42238640282728035,0.7587109274419098,0.5898757250709298
+qm9,cv,rdkit,linear,0.04743221201815073,0.9743288914229163,0.778090283182525
+qm9,u0,rdkit,xgboost,0.3810098549697787,0.7999016287683786,0.6247182537564787
+qm9,u0,rdkit,linear,0.04261421066390936,0.994805556164474,0.7722692978471213
+qm9,u298,rdkit,xgboost,0.38158281783873205,0.7995312836629888,0.6209379414024836
+qm9,u298,rdkit,linear,0.04261121934998924,0.9948070500745331,0.7722706845634344
+qm9,h298,rdkit,xgboost,0.38158281843854314,0.7995312833660082,0.6209379415087887
+qm9,h298,rdkit,linear,0.04261131500632076,0.9948070004899897,0.7722706677544691
+qm9,g298,rdkit,xgboost,0.379291706122177,0.8010112488206564,0.6239142756344339
+qm9,g298,rdkit,linear,0.04261374991228295,0.9948060865488582,0.7722683135570066
+qm9,mu,morgan,xgboost,0.0038180131530085593,1.006471100447959,0.7840495098792034
+qm9,mu,morgan,linear,-0.012403409093856288,1.0146324934031061,0.7894090445132492
+qm9,alpha,morgan,xgboost,0.14057916046555186,0.9268905946135426,0.7201304765430246
+qm9,alpha,morgan,linear,0.06286528009772974,0.9678912177497417,0.7498953153941249
+qm9,homo,morgan,xgboost,0.09233145569879153,0.9711738242367939,0.7093847066164818
+qm9,homo,morgan,linear,0.04895814443555613,0.994107021642471,0.7373364937481531
+qm9,lumo,morgan,xgboost,0.046995953811856506,0.9845689306752082,0.8139566437885708
+qm9,lumo,morgan,linear,0.014589096673728208,1.001169098200703,0.8261878686880543
+qm9,gap,morgan,xgboost,0.07648625606961734,0.9668367476082134,0.7938237385573534
+qm9,gap,morgan,linear,0.0403573101032787,0.9855672120450124,0.8058853954495876
+qm9,r2,morgan,xgboost,0.17892320671886164,0.9027253700445335,0.6918973577932527
+qm9,r2,morgan,linear,0.08882652115312417,0.9509644772902145,0.730935362794824
+qm9,zpve,morgan,xgboost,0.08979798352428159,0.9547064316516684,0.7587391904625841
+qm9,zpve,morgan,linear,0.032846025625062114,0.9841215955830257,0.782594651102085
+qm9,cv,morgan,xgboost,0.17444368300377855,0.907049498403461,0.7206028667284273
+qm9,cv,morgan,linear,0.08063015598235101,0.9572001594693382,0.7616945672010722
+qm9,u0,morgan,xgboost,0.1695867396081463,0.9264923795142058,0.7191272475566529
+qm9,u0,morgan,linear,0.0854058016546484,0.9723193638206148,0.7543471001486961
+qm9,u298,morgan,xgboost,0.16958381617050422,0.9264939542832088,0.7191291275076016
+qm9,u298,morgan,linear,0.08540381033640565,0.9723203634776661,0.7543481890696667
+qm9,h298,morgan,xgboost,0.16958381605745554,0.9264939544514424,0.7191291275672599
+qm9,h298,morgan,linear,0.08540381036646483,0.9723203635720595,0.7543481891222529
+qm9,g298,morgan,xgboost,0.16959063507617878,0.9264904774444496,0.7191244998913464
+qm9,g298,morgan,linear,0.08540835279630832,0.972318292166483,0.7543453369847635

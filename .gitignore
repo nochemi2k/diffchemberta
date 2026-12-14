@@ -17,9 +17,13 @@ tdc_admet/raw/
 tdc_admet/__pycache__/
 decoding_sweep/runs/
 
-# regenerable outputs of paper_scripts/ (the submitted copies are in the two submission folders)
-paper_scripts/figures/
-paper_scripts/tables/
+# manuscript sources and figure/table scripts are kept out of the code repository
+paper_scripts/
+jcim_submission/
+arxiv_submission/
 
-# resumable cache of run_classical_baselines.py
-paper_scripts/data/_classical_cache/
+# generated / regenerable
+overlap_audit/out/
+generation_compare/runs/
+metrics/_classical_cache/
+*.log

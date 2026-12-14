@@ -14,10 +14,8 @@ python tdc_admet/embed_tdc.py --models mlm15,mlm50,mdlm,dit,gpt2 --device cuda:0
 python tdc_admet/embed_tdc.py --classical --jobs 16
 python tdc_admet/probe_tdc.py --jobs 16                                   # 7 feature sets x {xgboost, linear} x 22 tasks x 5 seeds
 for m in mlm15 mlm50 mdlm dit gpt2; do python tdc_admet/finetune_tdc.py --model $m --device cuda:0 --micro-batch 64; done   # or one GPU per model
-cd paper_scripts/tools && python build_tdc_admet.py && python plot_tdc_heatmap.py   # tables, statistics, figures
 ```
 
 Every script skips results that already exist, so interrupted runs can simply be restarted.
 
-The reported runs used `--micro-batch 64` (gradient accumulation; the effective batch stays 256) in fp32. The aggregated results of the paper are in
-`paper_scripts/data/tdc_admet_*.csv`; the raw per-run JSON files (with test predictions) are in `tdc_admet/results/`.
+The reported runs used `--micro-batch 64` (gradient accumulation; the effective batch stays 256) in fp32. The raw per-run JSON files (with test predictions) are in `tdc_admet/results/`.
