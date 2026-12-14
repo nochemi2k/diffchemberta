@@ -134,10 +134,21 @@ def main():
     ap.add_argument('--features', default='rdkit,morgan')
     a = ap.parse_args()
     kinds = a.features.split(',')
+    os.makedirs(DATA, exist_ok=True)
+    cache = os.path.join(DATA, '_classical_cache')  # one file per (dataset, features): a crash or restart loses nothing
+    os.makedirs(cache, exist_ok=True)
     rows = []
     with Pool(a.jobs) as pool:
         for d in a.datasets.split(','):
-            rows += run_dataset(d, kinds, pool, a.jobs)
+            for kind in kinds:
+                f = os.path.join(cache, f'{d}_{kind}.csv')
+                if os.path.isfile(f):
+                    rows += pd.read_csv(f).to_dict('records')
+                    print(f'{d:9s} {kind:7s} loaded from cache', flush=True)
+                    continue
+                part = run_dataset(d, [kind], pool, a.jobs)
+                pd.DataFrame(part).to_csv(f, index=False)
+                rows += part
     df = pd.DataFrame(rows)
     out = os.path.join(DATA, 'classical_per_target.csv')
     df.to_csv(out, index=False)

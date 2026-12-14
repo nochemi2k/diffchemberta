@@ -3,8 +3,8 @@ checkpoints/*
 !checkpoints/*.model
 !checkpoints/*_best_params.json
 
-# pre-training corpus and its derived files (see README, "Data")
-data/
+# pre-training corpus and its derived files (see README, "Data"); only the top-level data/ (paper_scripts/data holds the tables' source CSVs and is tracked)
+/data/
 
 __pycache__/
 *__pycache__*
@@ -20,3 +20,6 @@ decoding_sweep/runs/
 # regenerable outputs of paper_scripts/ (the submitted copies are in the two submission folders)
 paper_scripts/figures/
 paper_scripts/tables/
+
+# resumable cache of run_classical_baselines.py
+paper_scripts/data/_classical_cache/
