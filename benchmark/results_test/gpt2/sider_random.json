@@ -1,0 +1,449 @@
+{
+ "val": {
+  "LogisticRegression": {
+   "Hepatobiliary disorders": {
+    "f1": 0.6625,
+    "roc_auc": 0.6413708690330477
+   },
+   "Metabolism and nutrition disorders": {
+    "f1": 0.7040816326530612,
+    "roc_auc": 0.532136524822695
+   },
+   "Product issues": {
+    "f1": 0.0,
+    "roc_auc": 0.5071428571428571
+   },
+   "Eye disorders": {
+    "f1": 0.6739130434782609,
+    "roc_auc": 0.547548605240913
+   },
+   "Investigations": {
+    "f1": 0.8333333333333334,
+    "roc_auc": 0.572877535687453
+   },
+   "Musculoskeletal and connective tissue disorders": {
+    "f1": 0.7464114832535885,
+    "roc_auc": 0.6027548209366391
+   },
+   "Gastrointestinal disorders": {
+    "f1": 0.9140625000000001,
+    "roc_auc": 0.5458015267175572
+   },
+   "Social circumstances": {
+    "f1": 0.23255813953488372,
+    "roc_auc": 0.7357723577235772
+   },
+   "Immune system disorders": {
+    "f1": 0.7142857142857142,
+    "roc_auc": 0.5372340425531914
+   },
+   "Reproductive system and breast disorders": {
+    "f1": 0.6451612903225807,
+    "roc_auc": 0.6383910792512942
+   },
+   "Neoplasms benign, malignant and unspecified (incl cysts and polyps)": {
+    "f1": 0.35135135135135137,
+    "roc_auc": 0.5650406504065041
+   },
+   "General disorders and administration site conditions": {
+    "f1": 0.9323308270676692,
+    "roc_auc": 0.6102819237147595
+   },
+   "Endocrine disorders": {
+    "f1": 0.4657534246575342,
+    "roc_auc": 0.7184466019417476
+   },
+   "Surgical and medical procedures": {
+    "f1": 0.09523809523809523,
+    "roc_auc": 0.4445745511319281
+   },
+   "Vascular disorders": {
+    "f1": 0.8034188034188035,
+    "roc_auc": 0.4527310924369748
+   },
+   "Blood and lymphatic system disorders": {
+    "f1": 0.7446808510638298,
+    "roc_auc": 0.6169878978036756
+   },
+   "Skin and subcutaneous tissue disorders": {
+    "f1": 0.9442379182156134,
+    "roc_auc": 0.8390977443609022
+   },
+   "Congenital, familial and genetic disorders": {
+    "f1": 0.23529411764705882,
+    "roc_auc": 0.5836834733893558
+   },
+   "Infections and infestations": {
+    "f1": 0.7534883720930233,
+    "roc_auc": 0.5511278195488722
+   },
+   "Respiratory, thoracic and mediastinal disorders": {
+    "f1": 0.7523809523809524,
+    "roc_auc": 0.5295739348370927
+   },
+   "Psychiatric disorders": {
+    "f1": 0.7378640776699029,
+    "roc_auc": 0.5546365914786967
+   },
+   "Renal and urinary disorders": {
+    "f1": 0.7373737373737373,
+    "roc_auc": 0.5669767441860465
+   },
+   "Pregnancy, puerperium and perinatal conditions": {
+    "f1": 0.25,
+    "roc_auc": 0.6128024980483997
+   },
+   "Ear and labyrinth disorders": {
+    "f1": 0.5428571428571428,
+    "roc_auc": 0.5272189349112426
+   },
+   "Cardiac disorders": {
+    "f1": 0.7793427230046949,
+    "roc_auc": 0.5695742471443406
+   },
+   "Nervous system disorders": {
+    "f1": 0.9125475285171103,
+    "roc_auc": 0.6993355481727574
+   },
+   "Injury, poisoning and procedural complications": {
+    "f1": 0.6530612244897959,
+    "roc_auc": 0.4667441860465116
+   }
+  },
+  "XGBClassifier": {
+   "Hepatobiliary disorders": {
+    "f1": 0.7361963190184049,
+    "roc_auc": 0.7580579355365156
+   },
+   "Metabolism and nutrition disorders": {
+    "f1": 0.8054298642533937,
+    "roc_auc": 0.600177304964539
+   },
+   "Product issues": {
+    "f1": 0.0,
+    "roc_auc": 0.4904761904761904
+   },
+   "Eye disorders": {
+    "f1": 0.7309644670050762,
+    "roc_auc": 0.5805156382079459
+   },
+   "Investigations": {
+    "f1": 0.9069767441860466,
+    "roc_auc": 0.6562734785875282
+   },
+   "Musculoskeletal and connective tissue disorders": {
+    "f1": 0.8434782608695653,
+    "roc_auc": 0.6490358126721762
+   },
+   "Gastrointestinal disorders": {
+    "f1": 0.9481481481481483,
+    "roc_auc": 0.6005089058524173
+   },
+   "Social circumstances": {
+    "f1": 0.15384615384615383,
+    "roc_auc": 0.6731707317073171
+   },
+   "Immune system disorders": {
+    "f1": 0.8035714285714286,
+    "roc_auc": 0.5890957446808511
+   },
+   "Reproductive system and breast disorders": {
+    "f1": 0.6787878787878788,
+    "roc_auc": 0.6935483870967741
+   },
+   "Neoplasms benign, malignant and unspecified (incl cysts and polyps)": {
+    "f1": 0.37288135593220345,
+    "roc_auc": 0.6642754662840746
+   },
+   "General disorders and administration site conditions": {
+    "f1": 0.9675090252707581,
+    "roc_auc": 0.5165837479270315
+   },
+   "Endocrine disorders": {
+    "f1": 0.27450980392156865,
+    "roc_auc": 0.7337378640776699
+   },
+   "Surgical and medical procedures": {
+    "f1": 0.0,
+    "roc_auc": 0.5109289617486339
+   },
+   "Vascular disorders": {
+    "f1": 0.8976377952755905,
+    "roc_auc": 0.5353641456582633
+   },
+   "Blood and lymphatic system disorders": {
+    "f1": 0.8217821782178217,
+    "roc_auc": 0.7554908112953833
+   },
+   "Skin and subcutaneous tissue disorders": {
+    "f1": 0.963768115942029,
+    "roc_auc": 0.7270676691729323
+   },
+   "Congenital, familial and genetic disorders": {
+    "f1": 0.13793103448275862,
+    "roc_auc": 0.5738795518207283
+   },
+   "Infections and infestations": {
+    "f1": 0.8205128205128205,
+    "roc_auc": 0.5902255639097744
+   },
+   "Respiratory, thoracic and mediastinal disorders": {
+    "f1": 0.8354430379746834,
+    "roc_auc": 0.5954887218045112
+   },
+   "Psychiatric disorders": {
+    "f1": 0.8157894736842105,
+    "roc_auc": 0.5867167919799499
+   },
+   "Renal and urinary disorders": {
+    "f1": 0.8018433179723502,
+    "roc_auc": 0.5967441860465116
+   },
+   "Pregnancy, puerperium and perinatal conditions": {
+    "f1": 0.08695652173913042,
+    "roc_auc": 0.5644028103044496
+   },
+   "Ear and labyrinth disorders": {
+    "f1": 0.6,
+    "roc_auc": 0.6753451676528599
+   },
+   "Cardiac disorders": {
+    "f1": 0.8444444444444444,
+    "roc_auc": 0.6484942886812046
+   },
+   "Nervous system disorders": {
+    "f1": 0.9368029739776953,
+    "roc_auc": 0.6838316722037652
+   },
+   "Injury, poisoning and procedural complications": {
+    "f1": 0.7627906976744185,
+    "roc_auc": 0.4897674418604651
+   }
+  }
+ },
+ "test": {
+  "LogisticRegression": {
+   "Hepatobiliary disorders": {
+    "f1": 0.5342465753424658,
+    "roc_auc": 0.517430473952213
+   },
+   "Metabolism and nutrition disorders": {
+    "f1": 0.7512195121951221,
+    "roc_auc": 0.5893021120293848
+   },
+   "Product issues": {
+    "f1": 0.0,
+    "roc_auc": 0.6438848920863309
+   },
+   "Eye disorders": {
+    "f1": 0.651685393258427,
+    "roc_auc": 0.5467156262749898
+   },
+   "Investigations": {
+    "f1": 0.8523206751054853,
+    "roc_auc": 0.6120973044049968
+   },
+   "Musculoskeletal and connective tissue disorders": {
+    "f1": 0.7524752475247525,
+    "roc_auc": 0.6726817042606515
+   },
+   "Gastrointestinal disorders": {
+    "f1": 0.9236641221374045,
+    "roc_auc": 0.6418732782369146
+   },
+   "Social circumstances": {
+    "f1": 0.3846153846153846,
+    "roc_auc": 0.5912847483095417
+   },
+   "Immune system disorders": {
+    "f1": 0.6871794871794872,
+    "roc_auc": 0.5089531680440771
+   },
+   "Reproductive system and breast disorders": {
+    "f1": 0.624113475177305,
+    "roc_auc": 0.6368813825608798
+   },
+   "Neoplasms benign, malignant and unspecified (incl cysts and polyps)": {
+    "f1": 0.3896103896103896,
+    "roc_auc": 0.6801652892561983
+   },
+   "General disorders and administration site conditions": {
+    "f1": 0.9034749034749036,
+    "roc_auc": 0.5476190476190477
+   },
+   "Endocrine disorders": {
+    "f1": 0.38961038961038963,
+    "roc_auc": 0.6241032998565279
+   },
+   "Surgical and medical procedures": {
+    "f1": 0.2127659574468085,
+    "roc_auc": 0.4635854341736695
+   },
+   "Vascular disorders": {
+    "f1": 0.8018433179723502,
+    "roc_auc": 0.6362433862433863
+   },
+   "Blood and lymphatic system disorders": {
+    "f1": 0.6303030303030304,
+    "roc_auc": 0.6144933228593872
+   },
+   "Skin and subcutaneous tissue disorders": {
+    "f1": 0.9272030651340997,
+    "roc_auc": 0.5653650254668932
+   },
+   "Congenital, familial and genetic disorders": {
+    "f1": 0.17391304347826086,
+    "roc_auc": 0.5598471986417657
+   },
+   "Infections and infestations": {
+    "f1": 0.6868686868686869,
+    "roc_auc": 0.49784791965566716
+   },
+   "Respiratory, thoracic and mediastinal disorders": {
+    "f1": 0.7632850241545893,
+    "roc_auc": 0.5135135135135135
+   },
+   "Psychiatric disorders": {
+    "f1": 0.7368421052631577,
+    "roc_auc": 0.5385922330097087
+   },
+   "Renal and urinary disorders": {
+    "f1": 0.6666666666666667,
+    "roc_auc": 0.5661091198725607
+   },
+   "Pregnancy, puerperium and perinatal conditions": {
+    "f1": 0.24,
+    "roc_auc": 0.7091503267973857
+   },
+   "Ear and labyrinth disorders": {
+    "f1": 0.548148148148148,
+    "roc_auc": 0.5888888888888889
+   },
+   "Cardiac disorders": {
+    "f1": 0.7195767195767195,
+    "roc_auc": 0.629314208874944
+   },
+   "Nervous system disorders": {
+    "f1": 0.9160305343511451,
+    "roc_auc": 0.6177083333333334
+   },
+   "Injury, poisoning and procedural complications": {
+    "f1": 0.6373626373626373,
+    "roc_auc": 0.518494623655914
+   }
+  },
+  "XGBClassifier": {
+   "Hepatobiliary disorders": {
+    "f1": 0.5793103448275861,
+    "roc_auc": 0.5830395613004308
+   },
+   "Metabolism and nutrition disorders": {
+    "f1": 0.7982456140350878,
+    "roc_auc": 0.5371900826446281
+   },
+   "Product issues": {
+    "f1": 0.0,
+    "roc_auc": 0.6366906474820144
+   },
+   "Eye disorders": {
+    "f1": 0.7352941176470589,
+    "roc_auc": 0.6538147694818441
+   },
+   "Investigations": {
+    "f1": 0.8897637795275591,
+    "roc_auc": 0.623602892833662
+   },
+   "Musculoskeletal and connective tissue disorders": {
+    "f1": 0.8347826086956521,
+    "roc_auc": 0.6731829573934838
+   },
+   "Gastrointestinal disorders": {
+    "f1": 0.9485294117647058,
+    "roc_auc": 0.6942148760330579
+   },
+   "Social circumstances": {
+    "f1": 0.19999999999999998,
+    "roc_auc": 0.642374154770849
+   },
+   "Immune system disorders": {
+    "f1": 0.7876106194690267,
+    "roc_auc": 0.5041322314049587
+   },
+   "Reproductive system and breast disorders": {
+    "f1": 0.632258064516129,
+    "roc_auc": 0.7173998428908092
+   },
+   "Neoplasms benign, malignant and unspecified (incl cysts and polyps)": {
+    "f1": 0.3076923076923077,
+    "roc_auc": 0.7123966942148762
+   },
+   "General disorders and administration site conditions": {
+    "f1": 0.9288389513108614,
+    "roc_auc": 0.48739495798319327
+   },
+   "Endocrine disorders": {
+    "f1": 0.339622641509434,
+    "roc_auc": 0.6654710664753706
+   },
+   "Surgical and medical procedures": {
+    "f1": 0.20689655172413793,
+    "roc_auc": 0.5105042016806722
+   },
+   "Vascular disorders": {
+    "f1": 0.8535564853556485,
+    "roc_auc": 0.676984126984127
+   },
+   "Blood and lymphatic system disorders": {
+    "f1": 0.6815642458100559,
+    "roc_auc": 0.6311861743912018
+   },
+   "Skin and subcutaneous tissue disorders": {
+    "f1": 0.9323308270676691,
+    "roc_auc": 0.6617147707979627
+   },
+   "Congenital, familial and genetic disorders": {
+    "f1": 0.08695652173913043,
+    "roc_auc": 0.605263157894737
+   },
+   "Infections and infestations": {
+    "f1": 0.7644444444444444,
+    "roc_auc": 0.5839311334289814
+   },
+   "Respiratory, thoracic and mediastinal disorders": {
+    "f1": 0.8333333333333333,
+    "roc_auc": 0.5810810810810811
+   },
+   "Psychiatric disorders": {
+    "f1": 0.8240343347639485,
+    "roc_auc": 0.6487864077669903
+   },
+   "Renal and urinary disorders": {
+    "f1": 0.7311827956989247,
+    "roc_auc": 0.6222620469932297
+   },
+   "Pregnancy, puerperium and perinatal conditions": {
+    "f1": 0.1111111111111111,
+    "roc_auc": 0.5938375350140057
+   },
+   "Ear and labyrinth disorders": {
+    "f1": 0.5079365079365079,
+    "roc_auc": 0.6436507936507937
+   },
+   "Cardiac disorders": {
+    "f1": 0.7945205479452057,
+    "roc_auc": 0.6405199462124608
+   },
+   "Nervous system disorders": {
+    "f1": 0.9328358208955224,
+    "roc_auc": 0.6703125000000001
+   },
+   "Injury, poisoning and procedural complications": {
+    "f1": 0.7142857142857143,
+    "roc_auc": 0.6169892473118279
+   }
+  }
+ },
+ "n_train": 1141,
+ "n_val": 143,
+ "n_test": 143
+}

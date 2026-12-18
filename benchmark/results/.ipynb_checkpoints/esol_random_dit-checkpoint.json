@@ -1,1 +1,0 @@
-{"val": {"<class 'sklearn.linear_model._ridge.Ridge'>": {"p_np": -0.06088578701019287}, "<class 'xgboost.sklearn.XGBRegressor'>": {"p_np": 0.36280447244644165}}, "test": {"<class 'sklearn.linear_model._ridge.Ridge'>": {"p_np": 0.24649077653884888}, "<class 'xgboost.sklearn.XGBRegressor'>": {"p_np": 0.50160813331604}}}

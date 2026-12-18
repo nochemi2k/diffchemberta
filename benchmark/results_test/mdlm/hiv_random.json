@@ -1,0 +1,33 @@
+{
+ "val": {
+  "LogisticRegression": {
+   "HIV_active": {
+    "f1": 0.28571428571428575,
+    "roc_auc": 0.7698336112392239
+   }
+  },
+  "XGBClassifier": {
+   "HIV_active": {
+    "f1": 0.26666666666666666,
+    "roc_auc": 0.7693156419626069
+   }
+  }
+ },
+ "test": {
+  "LogisticRegression": {
+   "HIV_active": {
+    "f1": 0.3147208121827411,
+    "roc_auc": 0.7640648891280524
+   }
+  },
+  "XGBClassifier": {
+   "HIV_active": {
+    "f1": 0.37681159420289856,
+    "roc_auc": 0.7696773918350472
+   }
+  }
+ },
+ "n_train": 32896,
+ "n_val": 4112,
+ "n_test": 4112
+}

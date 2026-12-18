@@ -1,0 +1,466 @@
+model,dataset,dataset_type,target,best_epoch,n_epochs_run,stopped_early,best_score
+roberta-mlm-15,bbbp,classification,p_np,20,26,True,0.8590604026845637
+roberta-mlm-15,bace,classification,Class,22,28,True,0.8570166136443973
+roberta-mlm-15,clintox,classification,FDA_APPROVED,14,20,True,0.9701952723535457
+roberta-mlm-15,clintox,classification,CT_TOX,20,26,True,0.8750000000000001
+roberta-mlm-15,tox21,classification,NR-AR,2,8,True,0.7822045152722443
+roberta-mlm-15,tox21,classification,NR-AR-LBD,11,17,True,0.8632775119617225
+roberta-mlm-15,tox21,classification,NR-AhR,6,12,True,0.8698183760683761
+roberta-mlm-15,tox21,classification,NR-Aromatase,7,13,True,0.7704812932179328
+roberta-mlm-15,tox21,classification,NR-ER,11,17,True,0.7679558011049723
+roberta-mlm-15,tox21,classification,NR-ER-LBD,9,15,True,0.8346187943262411
+roberta-mlm-15,tox21,classification,NR-PPAR-gamma,13,19,True,0.9012276785714285
+roberta-mlm-15,tox21,classification,SR-ARE,8,14,True,0.7405829894848928
+roberta-mlm-15,tox21,classification,SR-ATAD5,10,16,True,0.837675255778704
+roberta-mlm-15,tox21,classification,SR-HSE,6,12,True,0.7532496782496783
+roberta-mlm-15,tox21,classification,SR-MMP,7,13,True,0.8709370806619949
+roberta-mlm-15,tox21,classification,SR-p53,11,17,True,0.8518528830358882
+roberta-mlm-15,sider,classification,Hepatobiliary disorders,10,16,True,0.70093839249286
+roberta-mlm-15,sider,classification,Metabolism and nutrition disorders,5,11,True,0.7052304964539007
+roberta-mlm-15,sider,classification,Product issues,0,6,True,0.6547619047619048
+roberta-mlm-15,sider,classification,Eye disorders,2,8,True,0.6644125105663568
+roberta-mlm-15,sider,classification,Investigations,5,11,True,0.7265214124718258
+roberta-mlm-15,sider,classification,Musculoskeletal and connective tissue disorders,3,9,True,0.6953168044077135
+roberta-mlm-15,sider,classification,Gastrointestinal disorders,6,12,True,0.5801526717557252
+roberta-mlm-15,sider,classification,Social circumstances,3,9,True,0.6829268292682926
+roberta-mlm-15,sider,classification,Immune system disorders,3,9,True,0.6019503546099291
+roberta-mlm-15,sider,classification,Reproductive system and breast disorders,5,11,True,0.6929510155316607
+roberta-mlm-15,sider,classification,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",5,11,True,0.5729316116690578
+roberta-mlm-15,sider,classification,General disorders and administration site conditions,6,12,True,0.5787728026533996
+roberta-mlm-15,sider,classification,Endocrine disorders,20,26,True,0.687135922330097
+roberta-mlm-15,sider,classification,Surgical and medical procedures,5,11,True,0.5698672911787666
+roberta-mlm-15,sider,classification,Vascular disorders,5,11,True,0.6421568627450981
+roberta-mlm-15,sider,classification,Blood and lymphatic system disorders,6,12,True,0.6656207978484985
+roberta-mlm-15,sider,classification,Skin and subcutaneous tissue disorders,3,9,True,0.656390977443609
+roberta-mlm-15,sider,classification,"Congenital, familial and genetic disorders",0,6,True,0.5493697478991596
+roberta-mlm-15,sider,classification,Infections and infestations,4,10,True,0.6393483709273182
+roberta-mlm-15,sider,classification,"Respiratory, thoracic and mediastinal disorders",4,10,True,0.6631578947368421
+roberta-mlm-15,sider,classification,Psychiatric disorders,4,10,True,0.6320802005012532
+roberta-mlm-15,sider,classification,Renal and urinary disorders,3,9,True,0.646046511627907
+roberta-mlm-15,sider,classification,"Pregnancy, puerperium and perinatal conditions",31,37,True,0.6206088992974239
+roberta-mlm-15,sider,classification,Ear and labyrinth disorders,4,10,True,0.6293885601577909
+roberta-mlm-15,sider,classification,Cardiac disorders,20,26,True,0.6207165109034267
+roberta-mlm-15,sider,classification,Nervous system disorders,12,18,True,0.7270210409745294
+roberta-mlm-15,sider,classification,"Injury, poisoning and procedural complications",3,9,True,0.5425581395348837
+roberta-mlm-15,hiv,classification,HIV_active,5,11,True,0.8193635363820202
+roberta-mlm-15,muv,classification,MUV-466,6,12,True,0.8939035747546387
+roberta-mlm-15,muv,classification,MUV-548,3,9,True,0.9455307262569833
+roberta-mlm-15,muv,classification,MUV-600,4,10,True,0.8720896912386273
+roberta-mlm-15,muv,classification,MUV-644,11,17,True,0.9933390631714654
+roberta-mlm-15,muv,classification,MUV-652,3,9,True,0.3276028795530246
+roberta-mlm-15,muv,classification,MUV-689,2,8,True,0.9319989253089738
+roberta-mlm-15,muv,classification,MUV-692,3,9,True,0.8956792777300087
+roberta-mlm-15,muv,classification,MUV-712,1,7,True,0.9461643197534845
+roberta-mlm-15,muv,classification,MUV-713,5,11,True,0.6077441077441077
+roberta-mlm-15,muv,classification,MUV-733,10,16,True,0.5250886429569142
+roberta-mlm-15,muv,classification,MUV-737,2,8,True,0.4447786850021487
+roberta-mlm-15,muv,classification,MUV-810,1,7,True,0.824881822088526
+roberta-mlm-15,muv,classification,MUV-832,2,8,True,0.8353304674905965
+roberta-mlm-15,muv,classification,MUV-846,3,9,True,0.746319974212958
+roberta-mlm-15,muv,classification,MUV-852,5,11,True,0.8626840012893521
+roberta-mlm-15,muv,classification,MUV-858,9,15,True,0.9131742961530196
+roberta-mlm-15,muv,classification,MUV-859,4,10,True,0.6978293574038255
+roberta-mlm-15,esol,regression,measured log solubility in mols per litre,18,24,True,0.41798905588437807
+roberta-mlm-15,freesolv,regression,expt,40,46,True,0.5721949078245326
+roberta-mlm-15,lipo,regression,exp,25,31,True,0.5944232074734213
+roberta-mlm-15,qm7,regression,u0_atom,3,9,True,0.9418299441251846
+roberta-mlm-15,qm8,regression,E1-CC2,3,9,True,0.9502347787882819
+roberta-mlm-15,qm8,regression,E2-CC2,8,14,True,0.8790752361860777
+roberta-mlm-15,qm8,regression,f1-CC2,4,10,True,0.8538012742735407
+roberta-mlm-15,qm8,regression,f2-CC2,4,10,True,0.9780384353594762
+roberta-mlm-15,qm8,regression,E1-PBE0,3,9,True,0.943220532742835
+roberta-mlm-15,qm8,regression,E2-PBE0,6,12,True,0.8839249008893693
+roberta-mlm-15,qm8,regression,f1-PBE0,3,9,True,0.8980481758013559
+roberta-mlm-15,qm8,regression,f2-PBE0,3,9,True,0.9810902892933577
+roberta-mlm-15,qm8,regression,E1-PBE0.1,5,11,True,0.9426124060587432
+roberta-mlm-15,qm8,regression,E2-PBE0.1,6,12,True,0.8835597368360925
+roberta-mlm-15,qm8,regression,f1-PBE0.1,3,9,True,0.8980562801462262
+roberta-mlm-15,qm8,regression,f2-PBE0.1,3,9,True,0.9816867729014743
+roberta-mlm-15,qm8,regression,E1-CAM,5,11,True,0.9451047882924251
+roberta-mlm-15,qm8,regression,E2-CAM,6,12,True,0.8618826697396833
+roberta-mlm-15,qm8,regression,f1-CAM,4,10,True,0.8917952398166683
+roberta-mlm-15,qm8,regression,f2-CAM,1,7,True,0.978291404290145
+roberta-mlm-15,qm9,regression,mu,2,8,True,1.0180635316494007
+roberta-mlm-15,qm9,regression,alpha,10,16,True,0.9032853627676072
+roberta-mlm-15,qm9,regression,homo,7,13,True,0.9450899178768534
+roberta-mlm-15,qm9,regression,lumo,5,11,True,0.9824291494638405
+roberta-mlm-15,qm9,regression,gap,5,11,True,0.9608167515640433
+roberta-mlm-15,qm9,regression,r2,20,26,True,0.8111519123031429
+roberta-mlm-15,qm9,regression,zpve,8,14,True,0.9470483380142264
+roberta-mlm-15,qm9,regression,cv,14,20,True,0.8406449341940411
+roberta-mlm-15,qm9,regression,u0,10,16,True,0.8631282100105323
+roberta-mlm-15,qm9,regression,u298,10,16,True,0.8649031406077888
+roberta-mlm-15,qm9,regression,h298,10,16,True,0.8646996577500705
+roberta-mlm-15,qm9,regression,g298,10,16,True,0.863550977234093
+roberta-mlm-50,bbbp,classification,p_np,25,31,True,0.8694071588366891
+roberta-mlm-50,bace,classification,Class,26,32,True,0.8773418168964298
+roberta-mlm-50,clintox,classification,FDA_APPROVED,21,27,True,0.9383350462487153
+roberta-mlm-50,clintox,classification,CT_TOX,18,24,True,0.8774875621890548
+roberta-mlm-50,tox21,classification,NR-AR,17,23,True,0.8016668956358475
+roberta-mlm-50,tox21,classification,NR-AR-LBD,10,16,True,0.887799043062201
+roberta-mlm-50,tox21,classification,NR-AhR,8,14,True,0.8574786324786325
+roberta-mlm-50,tox21,classification,NR-Aromatase,7,13,True,0.8107798690296286
+roberta-mlm-50,tox21,classification,NR-ER,8,14,True,0.803033911221185
+roberta-mlm-50,tox21,classification,NR-ER-LBD,9,15,True,0.8176418439716312
+roberta-mlm-50,tox21,classification,NR-PPAR-gamma,12,18,True,0.8103608630952381
+roberta-mlm-50,tox21,classification,SR-ARE,10,16,True,0.7487761953354926
+roberta-mlm-50,tox21,classification,SR-ATAD5,8,14,True,0.8662372110647973
+roberta-mlm-50,tox21,classification,SR-HSE,10,16,True,0.7908622908622909
+roberta-mlm-50,tox21,classification,SR-MMP,7,13,True,0.8381914417772476
+roberta-mlm-50,tox21,classification,SR-p53,12,18,True,0.810424033187627
+roberta-mlm-50,sider,classification,Hepatobiliary disorders,5,11,True,0.6631986944104447
+roberta-mlm-50,sider,classification,Metabolism and nutrition disorders,13,19,True,0.7061170212765958
+roberta-mlm-50,sider,classification,Product issues,5,11,True,0.5738095238095238
+roberta-mlm-50,sider,classification,Eye disorders,8,14,True,0.6612426035502958
+roberta-mlm-50,sider,classification,Investigations,8,14,True,0.7103681442524418
+roberta-mlm-50,sider,classification,Musculoskeletal and connective tissue disorders,9,15,True,0.603030303030303
+roberta-mlm-50,sider,classification,Gastrointestinal disorders,31,37,True,0.6310432569974554
+roberta-mlm-50,sider,classification,Social circumstances,24,30,True,0.6154471544715446
+roberta-mlm-50,sider,classification,Immune system disorders,5,11,True,0.6185726950354611
+roberta-mlm-50,sider,classification,Reproductive system and breast disorders,2,8,True,0.6648745519713262
+roberta-mlm-50,sider,classification,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",19,25,True,0.6025824964131994
+roberta-mlm-50,sider,classification,General disorders and administration site conditions,8,14,True,0.734660033167496
+roberta-mlm-50,sider,classification,Endocrine disorders,14,20,True,0.6451456310679612
+roberta-mlm-50,sider,classification,Surgical and medical procedures,27,33,True,0.5827478532396565
+roberta-mlm-50,sider,classification,Vascular disorders,12,18,True,0.5934873949579832
+roberta-mlm-50,sider,classification,Blood and lymphatic system disorders,9,15,True,0.6521739130434784
+roberta-mlm-50,sider,classification,Skin and subcutaneous tissue disorders,11,17,True,0.687218045112782
+roberta-mlm-50,sider,classification,"Congenital, familial and genetic disorders",11,17,True,0.5
+roberta-mlm-50,sider,classification,Infections and infestations,5,11,True,0.6165413533834586
+roberta-mlm-50,sider,classification,"Respiratory, thoracic and mediastinal disorders",11,17,True,0.6250626566416041
+roberta-mlm-50,sider,classification,Psychiatric disorders,11,17,True,0.568922305764411
+roberta-mlm-50,sider,classification,Renal and urinary disorders,4,10,True,0.6567441860465115
+roberta-mlm-50,sider,classification,"Pregnancy, puerperium and perinatal conditions",18,24,True,0.6120218579234973
+roberta-mlm-50,sider,classification,Ear and labyrinth disorders,6,12,True,0.6615384615384615
+roberta-mlm-50,sider,classification,Cardiac disorders,30,36,True,0.6557632398753894
+roberta-mlm-50,sider,classification,Nervous system disorders,14,20,True,0.6926910299003323
+roberta-mlm-50,sider,classification,"Injury, poisoning and procedural complications",14,20,True,0.533953488372093
+roberta-mlm-50,hiv,classification,HIV_active,5,11,True,0.8014527973888671
+roberta-mlm-50,muv,classification,MUV-466,5,11,True,0.9411490794469518
+roberta-mlm-50,muv,classification,MUV-548,2,8,True,0.74172754619682
+roberta-mlm-50,muv,classification,MUV-600,0,6,True,0.7285263987391647
+roberta-mlm-50,muv,classification,MUV-644,4,10,True,0.9910829394069617
+roberta-mlm-50,muv,classification,MUV-652,3,9,True,0.6764263457612549
+roberta-mlm-50,muv,classification,MUV-689,2,8,True,0.952821063944116
+roberta-mlm-50,muv,classification,MUV-692,5,11,True,0.8623172828890799
+roberta-mlm-50,muv,classification,MUV-712,2,8,True,0.8852341538571787
+roberta-mlm-50,muv,classification,MUV-713,5,11,True,0.6194211619743535
+roberta-mlm-50,muv,classification,MUV-733,6,12,True,0.8560760717739335
+roberta-mlm-50,muv,classification,MUV-737,1,7,True,0.7951224752900731
+roberta-mlm-50,muv,classification,MUV-810,2,8,True,0.5864847443059733
+roberta-mlm-50,muv,classification,MUV-832,2,8,True,0.7630306286942503
+roberta-mlm-50,muv,classification,MUV-846,3,9,True,0.8133662834425702
+roberta-mlm-50,muv,classification,MUV-852,5,11,True,0.6862576555280971
+roberta-mlm-50,muv,classification,MUV-858,11,17,True,0.8222293860591733
+roberta-mlm-50,muv,classification,MUV-859,4,10,True,0.8233397807865892
+roberta-mlm-50,esol,regression,measured log solubility in mols per litre,33,39,True,0.420549237529845
+roberta-mlm-50,freesolv,regression,expt,37,43,True,0.6779290087403375
+roberta-mlm-50,lipo,regression,exp,22,28,True,0.60682951578929
+roberta-mlm-50,qm7,regression,u0_atom,5,11,True,0.9453380306216123
+roberta-mlm-50,qm8,regression,E1-CC2,3,9,True,0.963176006673266
+roberta-mlm-50,qm8,regression,E2-CC2,3,9,True,0.890094605803182
+roberta-mlm-50,qm8,regression,f1-CC2,3,9,True,0.8700110509039772
+roberta-mlm-50,qm8,regression,f2-CC2,2,8,True,0.9864229974643256
+roberta-mlm-50,qm8,regression,E1-PBE0,3,9,True,0.9571906849665774
+roberta-mlm-50,qm8,regression,E2-PBE0,3,9,True,0.9028175022695235
+roberta-mlm-50,qm8,regression,f1-PBE0,3,9,True,0.9121237542996231
+roberta-mlm-50,qm8,regression,f2-PBE0,2,8,True,0.9814644775412238
+roberta-mlm-50,qm8,regression,E1-PBE0.1,3,9,True,0.9573305630513441
+roberta-mlm-50,qm8,regression,E2-PBE0.1,3,9,True,0.9027379190564748
+roberta-mlm-50,qm8,regression,f1-PBE0.1,3,9,True,0.9120220924441167
+roberta-mlm-50,qm8,regression,f2-PBE0.1,2,8,True,0.9814167874666192
+roberta-mlm-50,qm8,regression,E1-CAM,3,9,True,0.9588652707299772
+roberta-mlm-50,qm8,regression,E2-CAM,3,9,True,0.8803313292940729
+roberta-mlm-50,qm8,regression,f1-CAM,3,9,True,0.9096829584731825
+roberta-mlm-50,qm8,regression,f2-CAM,2,8,True,0.9760752578331191
+roberta-mlm-50,qm9,regression,mu,2,8,True,1.0179983867983302
+roberta-mlm-50,qm9,regression,alpha,8,14,True,0.9032525432722063
+roberta-mlm-50,qm9,regression,homo,6,12,True,0.9470311115357642
+roberta-mlm-50,qm9,regression,lumo,3,9,True,0.9836600653250936
+roberta-mlm-50,qm9,regression,gap,5,11,True,0.9631387258232694
+roberta-mlm-50,qm9,regression,r2,16,22,True,0.8152096060594511
+roberta-mlm-50,qm9,regression,zpve,5,11,True,0.9488789506008719
+roberta-mlm-50,qm9,regression,cv,16,22,True,0.8516449699905736
+roberta-mlm-50,qm9,regression,u0,12,18,True,0.8703438227377307
+roberta-mlm-50,qm9,regression,u298,12,18,True,0.8688733543943165
+roberta-mlm-50,qm9,regression,h298,12,18,True,0.8683387119899215
+roberta-mlm-50,qm9,regression,g298,12,18,True,0.8693756370777663
+roberta-mdlm,bbbp,classification,p_np,47,50,False,0.8636744966442953
+roberta-mdlm,bace,classification,Class,28,34,True,0.8465889006716154
+roberta-mdlm,clintox,classification,FDA_APPROVED,15,21,True,0.9753340184994862
+roberta-mdlm,clintox,classification,CT_TOX,22,28,True,0.9197761194029852
+roberta-mdlm,tox21,classification,NR-AR,3,9,True,0.7758391720474425
+roberta-mdlm,tox21,classification,NR-AR-LBD,17,23,True,0.8687799043062201
+roberta-mdlm,tox21,classification,NR-AhR,8,14,True,0.8240918803418804
+roberta-mdlm,tox21,classification,NR-Aromatase,15,21,True,0.7901268489261345
+roberta-mdlm,tox21,classification,NR-ER,6,12,True,0.7582634787578586
+roberta-mdlm,tox21,classification,NR-ER-LBD,7,13,True,0.8254432624113476
+roberta-mdlm,tox21,classification,NR-PPAR-gamma,12,18,True,0.8568638392857142
+roberta-mdlm,tox21,classification,SR-ARE,10,16,True,0.7337355990357455
+roberta-mdlm,tox21,classification,SR-ATAD5,11,17,True,0.8647688518378174
+roberta-mdlm,tox21,classification,SR-HSE,10,16,True,0.7592664092664092
+roberta-mdlm,tox21,classification,SR-MMP,13,19,True,0.8386387356493217
+roberta-mdlm,tox21,classification,SR-p53,8,14,True,0.8005122922293065
+roberta-mdlm,sider,classification,Hepatobiliary disorders,6,12,True,0.7176662586699306
+roberta-mdlm,sider,classification,Metabolism and nutrition disorders,12,18,True,0.6660017730496455
+roberta-mdlm,sider,classification,Product issues,0,6,True,0.5785714285714285
+roberta-mdlm,sider,classification,Eye disorders,11,17,True,0.658284023668639
+roberta-mdlm,sider,classification,Investigations,13,19,True,0.6728024042073629
+roberta-mdlm,sider,classification,Musculoskeletal and connective tissue disorders,12,18,True,0.6234159779614326
+roberta-mdlm,sider,classification,Gastrointestinal disorders,11,17,True,0.5706106870229007
+roberta-mdlm,sider,classification,Social circumstances,0,6,True,0.6971544715447154
+roberta-mdlm,sider,classification,Immune system disorders,4,10,True,0.5926418439716312
+roberta-mdlm,sider,classification,Reproductive system and breast disorders,10,16,True,0.6981282357626444
+roberta-mdlm,sider,classification,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",3,9,True,0.6042563366810139
+roberta-mdlm,sider,classification,General disorders and administration site conditions,17,23,True,0.6260364842454396
+roberta-mdlm,sider,classification,Endocrine disorders,14,20,True,0.6742718446601943
+roberta-mdlm,sider,classification,Surgical and medical procedures,0,6,True,0.600312256049961
+roberta-mdlm,sider,classification,Vascular disorders,12,18,True,0.5801820728291317
+roberta-mdlm,sider,classification,Blood and lymphatic system disorders,9,15,True,0.6707754370237562
+roberta-mdlm,sider,classification,Skin and subcutaneous tissue disorders,26,32,True,0.7323308270676692
+roberta-mdlm,sider,classification,"Congenital, familial and genetic disorders",0,6,True,0.4789915966386554
+roberta-mdlm,sider,classification,Infections and infestations,10,16,True,0.6032581453634086
+roberta-mdlm,sider,classification,"Respiratory, thoracic and mediastinal disorders",8,14,True,0.6213032581453634
+roberta-mdlm,sider,classification,Psychiatric disorders,24,30,True,0.5809523809523809
+roberta-mdlm,sider,classification,Renal and urinary disorders,6,12,True,0.6660465116279071
+roberta-mdlm,sider,classification,"Pregnancy, puerperium and perinatal conditions",0,6,True,0.501951600312256
+roberta-mdlm,sider,classification,Ear and labyrinth disorders,13,19,True,0.6802761341222879
+roberta-mdlm,sider,classification,Cardiac disorders,11,17,True,0.6033229491173416
+roberta-mdlm,sider,classification,Nervous system disorders,18,24,True,0.6661129568106313
+roberta-mdlm,sider,classification,"Injury, poisoning and procedural complications",11,17,True,0.546046511627907
+roberta-mdlm,hiv,classification,HIV_active,5,11,True,0.8204030226700252
+roberta-mdlm,muv,classification,MUV-466,3,9,True,0.8779640375385056
+roberta-mdlm,muv,classification,MUV-548,16,22,True,0.9963472281908037
+roberta-mdlm,muv,classification,MUV-600,49,50,False,0.9558707643814026
+roberta-mdlm,muv,classification,MUV-644,33,39,True,0.9953803180060163
+roberta-mdlm,muv,classification,MUV-652,0,6,True,0.5982056516600408
+roberta-mdlm,muv,classification,MUV-689,2,8,True,0.8844707146695325
+roberta-mdlm,muv,classification,MUV-692,3,9,True,0.8938521066208083
+roberta-mdlm,muv,classification,MUV-712,3,9,True,0.9081658246443799
+roberta-mdlm,muv,classification,MUV-713,11,17,True,0.6507271294505337
+roberta-mdlm,muv,classification,MUV-733,6,12,True,0.8403889545503385
+roberta-mdlm,muv,classification,MUV-737,2,8,True,0.841963902019768
+roberta-mdlm,muv,classification,MUV-810,1,7,True,0.46669531585732704
+roberta-mdlm,muv,classification,MUV-832,4,10,True,0.7255239118753359
+roberta-mdlm,muv,classification,MUV-846,3,9,True,0.8138497904802837
+roberta-mdlm,muv,classification,MUV-852,49,50,False,0.7432040399699151
+roberta-mdlm,muv,classification,MUV-858,12,18,True,0.8590515079876782
+roberta-mdlm,muv,classification,MUV-859,4,10,True,0.7907801418439716
+roberta-mdlm,esol,regression,measured log solubility in mols per litre,31,37,True,0.479491040997957
+roberta-mdlm,freesolv,regression,expt,32,38,True,0.6642901724024878
+roberta-mdlm,lipo,regression,exp,28,34,True,0.5831822078316513
+roberta-mdlm,qm7,regression,u0_atom,3,9,True,0.9629497542576595
+roberta-mdlm,qm8,regression,E1-CC2,3,9,True,0.9668789514229669
+roberta-mdlm,qm8,regression,E2-CC2,3,9,True,0.8942850761928136
+roberta-mdlm,qm8,regression,f1-CC2,2,8,True,0.8842980701536743
+roberta-mdlm,qm8,regression,f2-CC2,2,8,True,0.9794358723630664
+roberta-mdlm,qm8,regression,E1-PBE0,5,11,True,0.9581238417930545
+roberta-mdlm,qm8,regression,E2-PBE0,5,11,True,0.9035225952193159
+roberta-mdlm,qm8,regression,f1-PBE0,2,8,True,0.9034353602816307
+roberta-mdlm,qm8,regression,f2-PBE0,2,8,True,0.9858483876492483
+roberta-mdlm,qm8,regression,E1-PBE0.1,5,11,True,0.9579234194626427
+roberta-mdlm,qm8,regression,E2-PBE0.1,5,11,True,0.9032522270622417
+roberta-mdlm,qm8,regression,f1-PBE0.1,2,8,True,0.9034658111656658
+roberta-mdlm,qm8,regression,f2-PBE0.1,2,8,True,0.9858358690046646
+roberta-mdlm,qm8,regression,E1-CAM,3,9,True,0.9616123573331049
+roberta-mdlm,qm8,regression,E2-CAM,6,12,True,0.881090018061291
+roberta-mdlm,qm8,regression,f1-CAM,2,8,True,0.9135484284260256
+roberta-mdlm,qm8,regression,f2-CAM,2,8,True,0.9811802327991703
+roberta-mdlm,qm9,regression,mu,1,7,True,1.0190087894150255
+roberta-mdlm,qm9,regression,alpha,8,14,True,0.8994588482911068
+roberta-mdlm,qm9,regression,homo,7,13,True,0.9392671739823367
+roberta-mdlm,qm9,regression,lumo,4,10,True,0.9772499486745061
+roberta-mdlm,qm9,regression,gap,5,11,True,0.9503650902735503
+roberta-mdlm,qm9,regression,r2,18,24,True,0.8102331846872131
+roberta-mdlm,qm9,regression,zpve,6,12,True,0.9408012747699745
+roberta-mdlm,qm9,regression,cv,13,19,True,0.8413541828248237
+roberta-mdlm,qm9,regression,u0,11,17,True,0.8649666587179625
+roberta-mdlm,qm9,regression,u298,11,17,True,0.8648769964330512
+roberta-mdlm,qm9,regression,h298,10,16,True,0.8666853018524043
+roberta-mdlm,qm9,regression,g298,10,16,True,0.8654809307780406
+dit-mdlm,bbbp,classification,p_np,6,12,True,0.8726230425055929
+dit-mdlm,bace,classification,Class,14,20,True,0.8524213503004594
+dit-mdlm,clintox,classification,FDA_APPROVED,3,9,True,0.987667009249743
+dit-mdlm,clintox,classification,CT_TOX,9,15,True,0.8936567164179104
+dit-mdlm,tox21,classification,NR-AR,0,6,True,0.8046434949855751
+dit-mdlm,tox21,classification,NR-AR-LBD,4,10,True,0.8671052631578946
+dit-mdlm,tox21,classification,NR-AhR,2,8,True,0.8658475783475782
+dit-mdlm,tox21,classification,NR-Aromatase,5,11,True,0.7417685579520996
+dit-mdlm,tox21,classification,NR-ER,0,6,True,0.7802200419127453
+dit-mdlm,tox21,classification,NR-ER-LBD,2,8,True,0.8229166666666667
+dit-mdlm,tox21,classification,NR-PPAR-gamma,1,7,True,0.8752790178571429
+dit-mdlm,tox21,classification,SR-ARE,3,9,True,0.7538193057958797
+dit-mdlm,tox21,classification,SR-ATAD5,3,9,True,0.9083933308071239
+dit-mdlm,tox21,classification,SR-HSE,7,13,True,0.7834620334620335
+dit-mdlm,tox21,classification,SR-MMP,7,13,True,0.8794729387207396
+dit-mdlm,tox21,classification,SR-p53,13,19,True,0.8538853467717237
+dit-mdlm,sider,classification,Hepatobiliary disorders,8,14,True,0.751937984496124
+dit-mdlm,sider,classification,Metabolism and nutrition disorders,2,8,True,0.6722074468085106
+dit-mdlm,sider,classification,Product issues,1,7,True,0.6785714285714286
+dit-mdlm,sider,classification,Eye disorders,2,8,True,0.6168639053254438
+dit-mdlm,sider,classification,Investigations,7,13,True,0.7013523666416228
+dit-mdlm,sider,classification,Musculoskeletal and connective tissue disorders,6,12,True,0.6870523415977962
+dit-mdlm,sider,classification,Gastrointestinal disorders,3,9,True,0.5744274809160305
+dit-mdlm,sider,classification,Social circumstances,7,13,True,0.6004065040650406
+dit-mdlm,sider,classification,Immune system disorders,2,8,True,0.6110372340425532
+dit-mdlm,sider,classification,Reproductive system and breast disorders,4,10,True,0.7138590203106331
+dit-mdlm,sider,classification,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",10,16,True,0.6829268292682926
+dit-mdlm,sider,classification,General disorders and administration site conditions,11,17,True,0.6111111111111112
+dit-mdlm,sider,classification,Endocrine disorders,7,13,True,0.7330097087378641
+dit-mdlm,sider,classification,Surgical and medical procedures,2,8,True,0.5913348946135831
+dit-mdlm,sider,classification,Vascular disorders,8,14,True,0.669467787114846
+dit-mdlm,sider,classification,Blood and lymphatic system disorders,12,18,True,0.7014791573285521
+dit-mdlm,sider,classification,Skin and subcutaneous tissue disorders,2,8,True,0.7345864661654136
+dit-mdlm,sider,classification,"Congenital, familial and genetic disorders",0,6,True,0.5878851540616247
+dit-mdlm,sider,classification,Infections and infestations,1,7,True,0.5739348370927317
+dit-mdlm,sider,classification,"Respiratory, thoracic and mediastinal disorders",7,13,True,0.6724310776942356
+dit-mdlm,sider,classification,Psychiatric disorders,7,13,True,0.6791979949874688
+dit-mdlm,sider,classification,Renal and urinary disorders,8,14,True,0.6793023255813954
+dit-mdlm,sider,classification,"Pregnancy, puerperium and perinatal conditions",1,7,True,0.6069476971116315
+dit-mdlm,sider,classification,Ear and labyrinth disorders,3,9,True,0.6043392504930967
+dit-mdlm,sider,classification,Cardiac disorders,6,12,True,0.6583592938733125
+dit-mdlm,sider,classification,Nervous system disorders,3,9,True,0.6976744186046511
+dit-mdlm,sider,classification,"Injury, poisoning and procedural complications",2,8,True,0.5413953488372093
+dit-mdlm,hiv,classification,HIV_active,2,8,True,0.8095097030545997
+dit-mdlm,muv,classification,MUV-466,0,6,True,0.7827924636435275
+dit-mdlm,muv,classification,MUV-548,0,6,True,0.9953803180060163
+dit-mdlm,muv,classification,MUV-600,2,8,True,0.9430833154237409
+dit-mdlm,muv,classification,MUV-644,7,13,True,0.9969918349806618
+dit-mdlm,muv,classification,MUV-652,3,9,True,0.7737724293542495
+dit-mdlm,muv,classification,MUV-689,0,6,True,0.8476356797420741
+dit-mdlm,muv,classification,MUV-692,3,9,True,0.9010318142734308
+dit-mdlm,muv,classification,MUV-712,1,7,True,0.9083987244258125
+dit-mdlm,muv,classification,MUV-713,0,6,True,0.6835733218711941
+dit-mdlm,muv,classification,MUV-733,1,7,True,0.8887396583216933
+dit-mdlm,muv,classification,MUV-737,4,10,True,0.8178985818650624
+dit-mdlm,muv,classification,MUV-810,0,6,True,0.9415556510528578
+dit-mdlm,muv,classification,MUV-832,1,7,True,0.6394948952176249
+dit-mdlm,muv,classification,MUV-846,3,9,True,0.9352100569463845
+dit-mdlm,muv,classification,MUV-852,4,10,True,0.7295046739013645
+dit-mdlm,muv,classification,MUV-858,8,14,True,0.9376029801561717
+dit-mdlm,muv,classification,MUV-859,0,6,True,0.8598037108675407
+dit-mdlm,esol,regression,measured log solubility in mols per litre,29,35,True,0.3284351257278205
+dit-mdlm,freesolv,regression,expt,13,19,True,0.559500047356649
+dit-mdlm,lipo,regression,exp,28,34,True,0.5630083505917969
+dit-mdlm,qm7,regression,u0_atom,6,12,True,0.903553227600923
+dit-mdlm,qm8,regression,E1-CC2,3,9,True,0.9371416960653142
+dit-mdlm,qm8,regression,E2-CC2,3,9,True,0.8569997724874644
+dit-mdlm,qm8,regression,f1-CC2,10,16,True,0.859334160139029
+dit-mdlm,qm8,regression,f2-CC2,3,9,True,0.9755614194024628
+dit-mdlm,qm8,regression,E1-PBE0,3,9,True,0.9313662676930119
+dit-mdlm,qm8,regression,E2-PBE0,3,9,True,0.8696177004997336
+dit-mdlm,qm8,regression,f1-PBE0,1,7,True,0.9081654373289223
+dit-mdlm,qm8,regression,f2-PBE0,3,9,True,0.9843369699598432
+dit-mdlm,qm8,regression,E1-PBE0.1,3,9,True,0.9372280840120304
+dit-mdlm,qm8,regression,E2-PBE0.1,5,11,True,0.8749696417484706
+dit-mdlm,qm8,regression,f1-PBE0.1,0,6,True,0.9159603273249548
+dit-mdlm,qm8,regression,f2-PBE0.1,3,9,True,0.9802342524542057
+dit-mdlm,qm8,regression,E1-CAM,3,9,True,0.940497901395217
+dit-mdlm,qm8,regression,E2-CAM,3,9,True,0.8421670828706249
+dit-mdlm,qm8,regression,f1-CAM,5,11,True,0.898505084104796
+dit-mdlm,qm8,regression,f2-CAM,1,7,True,0.9808281737878287
+dit-mdlm,qm9,regression,mu,2,8,True,1.017862000972511
+dit-mdlm,qm9,regression,alpha,4,10,True,0.8799877577314974
+dit-mdlm,qm9,regression,homo,3,9,True,0.9237656669652858
+dit-mdlm,qm9,regression,lumo,2,8,True,0.9804788702931745
+dit-mdlm,qm9,regression,gap,3,9,True,0.9406333311852927
+dit-mdlm,qm9,regression,r2,49,50,False,0.7292587727781557
+dit-mdlm,qm9,regression,zpve,3,9,True,0.932177036893177
+dit-mdlm,qm9,regression,cv,4,10,True,0.8415712887944921
+dit-mdlm,qm9,regression,u0,4,10,True,0.8369854693908736
+dit-mdlm,qm9,regression,u298,4,10,True,0.8413342267717066
+dit-mdlm,qm9,regression,h298,3,9,True,0.8437379986001525
+dit-mdlm,qm9,regression,g298,4,10,True,0.8426370090632548
+gpt2,bbbp,classification,p_np,20,26,True,0.9137304250559284
+gpt2,bace,classification,Class,25,31,True,0.851360904913397
+gpt2,clintox,classification,FDA_APPROVED,14,20,True,0.9527235354573484
+gpt2,clintox,classification,CT_TOX,21,27,True,0.8998756218905473
+gpt2,tox21,classification,NR-AR,4,10,True,0.7869670742318084
+gpt2,tox21,classification,NR-AR-LBD,16,22,True,0.8423444976076554
+gpt2,tox21,classification,NR-AhR,9,15,True,0.8567485754985754
+gpt2,tox21,classification,NR-Aromatase,9,15,True,0.8015295141273985
+gpt2,tox21,classification,NR-ER,18,24,True,0.7730520099066488
+gpt2,tox21,classification,NR-ER-LBD,9,15,True,0.80625
+gpt2,tox21,classification,NR-PPAR-gamma,15,21,True,0.8255208333333334
+gpt2,tox21,classification,SR-ARE,7,13,True,0.7245663072895869
+gpt2,tox21,classification,SR-ATAD5,11,17,True,0.8136604774535809
+gpt2,tox21,classification,SR-HSE,9,15,True,0.750997425997426
+gpt2,tox21,classification,SR-MMP,12,18,True,0.8502124645892352
+gpt2,tox21,classification,SR-p53,10,16,True,0.7829718517693571
+gpt2,sider,classification,Hepatobiliary disorders,12,18,True,0.714810281517748
+gpt2,sider,classification,Metabolism and nutrition disorders,11,17,True,0.7207446808510638
+gpt2,sider,classification,Product issues,0,6,True,0.5571428571428572
+gpt2,sider,classification,Eye disorders,2,8,True,0.6760355029585798
+gpt2,sider,classification,Investigations,12,18,True,0.7231404958677686
+gpt2,sider,classification,Musculoskeletal and connective tissue disorders,16,22,True,0.6377410468319559
+gpt2,sider,classification,Gastrointestinal disorders,7,13,True,0.6889312977099236
+gpt2,sider,classification,Social circumstances,8,14,True,0.6280487804878049
+gpt2,sider,classification,Immune system disorders,4,10,True,0.6575797872340426
+gpt2,sider,classification,Reproductive system and breast disorders,25,31,True,0.7447232178414973
+gpt2,sider,classification,"Neoplasms benign, malignant and unspecified (incl cysts and polyps)",16,22,True,0.6439502630320422
+gpt2,sider,classification,General disorders and administration site conditions,0,6,True,0.41873963515754564
+gpt2,sider,classification,Endocrine disorders,20,26,True,0.703883495145631
+gpt2,sider,classification,Surgical and medical procedures,11,17,True,0.6092896174863387
+gpt2,sider,classification,Vascular disorders,5,11,True,0.6600140056022409
+gpt2,sider,classification,Blood and lymphatic system disorders,0,6,True,0.6938592559390409
+gpt2,sider,classification,Skin and subcutaneous tissue disorders,31,37,True,0.7834586466165413
+gpt2,sider,classification,"Congenital, familial and genetic disorders",29,35,True,0.5080532212885154
+gpt2,sider,classification,Infections and infestations,5,11,True,0.6511278195488721
+gpt2,sider,classification,"Respiratory, thoracic and mediastinal disorders",13,19,True,0.669423558897243
+gpt2,sider,classification,Psychiatric disorders,19,25,True,0.6744360902255638
+gpt2,sider,classification,Renal and urinary disorders,4,10,True,0.6772093023255814
+gpt2,sider,classification,"Pregnancy, puerperium and perinatal conditions",28,34,True,0.5858704137392662
+gpt2,sider,classification,Ear and labyrinth disorders,8,14,True,0.6548323471400395
+gpt2,sider,classification,Cardiac disorders,19,25,True,0.6840602284527518
+gpt2,sider,classification,Nervous system disorders,15,21,True,0.7580287929125139
+gpt2,sider,classification,"Injury, poisoning and procedural complications",7,13,True,0.5427906976744186
+gpt2,hiv,classification,HIV_active,3,9,True,0.8131248447866036
+gpt2,muv,classification,MUV-466,3,9,True,0.8033168565083459
+gpt2,muv,classification,MUV-548,9,15,True,0.9686291362269015
+gpt2,muv,classification,MUV-600,8,14,True,0.42975857869474887
+gpt2,muv,classification,MUV-644,6,12,True,0.9784056725397507
+gpt2,muv,classification,MUV-652,6,12,True,0.72343397442785
+gpt2,muv,classification,MUV-689,3,9,True,0.8431219774314884
+gpt2,muv,classification,MUV-692,7,13,True,0.6584049871023216
+gpt2,muv,classification,MUV-712,17,23,True,0.9343401770038338
+gpt2,muv,classification,MUV-713,3,9,True,0.6681710724263916
+gpt2,muv,classification,MUV-733,4,10,True,0.5632319759320942
+gpt2,muv,classification,MUV-737,1,7,True,0.3015685431886549
+gpt2,muv,classification,MUV-810,1,7,True,0.9870004297378598
+gpt2,muv,classification,MUV-832,6,12,True,0.5504030091348737
+gpt2,muv,classification,MUV-846,8,14,True,0.8401203395293865
+gpt2,muv,classification,MUV-852,4,10,True,0.6612227355753734
+gpt2,muv,classification,MUV-858,8,14,True,0.7183537502686439
+gpt2,muv,classification,MUV-859,1,7,True,0.756823554695895
+gpt2,esol,regression,measured log solubility in mols per litre,34,40,True,0.34624913635826265
+gpt2,freesolv,regression,expt,41,47,True,0.3828021597060488
+gpt2,lipo,regression,exp,19,25,True,0.6613945938404635
+gpt2,qm7,regression,u0_atom,9,15,True,0.9223238358537017
+gpt2,qm8,regression,E1-CC2,5,11,True,0.948262931494747
+gpt2,qm8,regression,E2-CC2,8,14,True,0.8735577884826108
+gpt2,qm8,regression,f1-CC2,4,10,True,0.8544014557552896
+gpt2,qm8,regression,f2-CC2,4,10,True,0.9697789793071713
+gpt2,qm8,regression,E1-PBE0,6,12,True,0.9430985495089981
+gpt2,qm8,regression,E2-PBE0,8,14,True,0.8867877488862079
+gpt2,qm8,regression,f1-PBE0,4,10,True,0.8911039440628582
+gpt2,qm8,regression,f2-PBE0,3,9,True,0.9865833513114979
+gpt2,qm8,regression,E1-PBE0.1,6,12,True,0.9432251257545736
+gpt2,qm8,regression,E2-PBE0.1,8,14,True,0.8869995332987438
+gpt2,qm8,regression,f1-PBE0.1,4,10,True,0.8912135910816928
+gpt2,qm8,regression,f2-PBE0.1,3,9,True,0.9866273454053206
+gpt2,qm8,regression,E1-CAM,6,12,True,0.9466818879677726
+gpt2,qm8,regression,E2-CAM,6,12,True,0.865103442861256
+gpt2,qm8,regression,f1-CAM,4,10,True,0.8952350300035768
+gpt2,qm8,regression,f2-CAM,4,10,True,0.9742303779444752
+gpt2,qm9,regression,mu,2,8,True,1.0150550348483116
+gpt2,qm9,regression,alpha,6,12,True,0.8962299469899511
+gpt2,qm9,regression,homo,7,13,True,0.9375568954318689
+gpt2,qm9,regression,lumo,5,11,True,0.9662695484127087
+gpt2,qm9,regression,gap,5,11,True,0.938625261519973
+gpt2,qm9,regression,r2,8,14,True,0.8226076178408028
+gpt2,qm9,regression,zpve,6,12,True,0.9345780997270295
+gpt2,qm9,regression,cv,8,14,True,0.8422749293018483
+gpt2,qm9,regression,u0,8,14,True,0.8541771733313914
+gpt2,qm9,regression,u298,8,14,True,0.854409776154531
+gpt2,qm9,regression,h298,8,14,True,0.854251001029412
+gpt2,qm9,regression,g298,8,14,True,0.8553285740984153
