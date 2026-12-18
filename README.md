@@ -116,7 +116,7 @@ checkpoints/chembl_sp_bpe.model                      SentencePiece BPE, 512 toke
 ### Loading all models
 | Model | Source | Repo / checkpoint |
 |---|---|---|
-| `RoBERTa-MDLM` | Hugging Face | [`IvanBespalov/diffchemberta-roberta-mdlm`](https://huggingface.co/IvanBespalov/diffchemberta-roberta-mdlm) |
+| `RoBERTa-MDLM` | Hugging Face | `IvanBespalov/pretrain-roberta-mdlm` |
 | `RoBERTa-MLM-15` | Hugging Face | `IvanBespalov/pretrain-roberta-mlm-15` |
 | `RoBERTa-MLM-50` | Hugging Face | `IvanBespalov/pretrain-roberta-mlm-50` |
 | `GPT-2` | Hugging Face | `IvanBespalov/pretrain-gpt2` |
@@ -125,7 +125,7 @@ RoBERTa and GPT-2 use standard `transformers` classes. The tokenizer is a custom
 ```python
 from transformers import AutoModelForMaskedLM, AutoModelForCausalLM, AutoTokenizer
 # RoBERTa-MDLM (also works for RoBERTa-MLM-15/50 with their repo names)
-model = AutoModelForMaskedLM.from_pretrained("IvanBespalov/diffchemberta-roberta-mdlm")
+model = AutoModelForMaskedLM.from_pretrained("IvanBespalov/pretrain-roberta-mdlm")
 tokenizer = AutoTokenizer.from_pretrained(
     "IvanBespalov/diffchemberta-roberta-mdlm",
     trust_remote_code=True,
