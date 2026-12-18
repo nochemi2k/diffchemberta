@@ -102,9 +102,7 @@ pip install PyTDC                                           # only for tdc_admet
 
 ## Using the models
 
-Weights are not stored in git (≈ 0.7–1.1 GB per model). **RoBERTa-MDLM** is published on Hugging Face under CC-BY-4.0:
-[`IvanBespalov/diffchemberta-roberta-mdlm`](https://huggingface.co/IvanBespalov/diffchemberta-roberta-mdlm) (Hugging Face format, `model.safetensors` + tokeniser);
-the other four models: **\[to be added\]**. The scripts of this repository expect the following layout:
+Weights are not stored in git (≈ 0.7–1.1 GB per model). RoBERTa-MDLM, RoBERTa-MLM-15/50 and GPT-2 are published on Hugging Face under CC-BY-4.0; DiT-MDLM is published on Zenodo (see links below). The scripts of this repository expect the following layout:
 
 ```
 checkpoints/roberta-mlm-15/checkpoint-1000000/      Hugging Face format
@@ -114,6 +112,61 @@ checkpoints/dit-mdlm/checkpoint_step_1000000.pt      state dict (key: model_stat
 checkpoints/gpt2/checkpoint-1000000/                Hugging Face format
 checkpoints/chembl_sp_bpe.model                      SentencePiece BPE, 512 tokens (GPT-2: chembl_sp_bpe_with_eos.model)
 ```
+
+### Loading all models
+| Model | Source | Repo / checkpoint |
+|---|---|---|
+| `RoBERTa-MDLM` | Hugging Face | [`IvanBespalov/diffchemberta-roberta-mdlm`](https://huggingface.co/IvanBespalov/diffchemberta-roberta-mdlm) |
+| `RoBERTa-MLM-15` | Hugging Face | `IvanBespalov/pretrain-roberta-mlm-15` |
+| `RoBERTa-MLM-50` | Hugging Face | `IvanBespalov/pretrain-roberta-mlm-50` |
+| `GPT-2` | Hugging Face | `IvanBespalov/pretrain-gpt2` |
+| `DiT-MDLM` | Zenodo | <https://zenodo.org/records/25388906> |
+RoBERTa and GPT-2 use standard `transformers` classes. The tokenizer is a custom SentencePiece wrapper, so pass `trust_remote_code=True`:
+```python
+from transformers import AutoModelForMaskedLM, AutoModelForCausalLM, AutoTokenizer
+# RoBERTa-MDLM (also works for RoBERTa-MLM-15/50 with their repo names)
+model = AutoModelForMaskedLM.from_pretrained("IvanBespalov/diffchemberta-roberta-mdlm")
+tokenizer = AutoTokenizer.from_pretrained(
+    "IvanBespalov/diffchemberta-roberta-mdlm",
+    trust_remote_code=True,
+)
+# GPT-2 (trained with [BOS]/[EOS])
+gpt2 = AutoModelForCausalLM.from_pretrained("IvanBespalov/pretrain-gpt2")
+gpt2_tokenizer = AutoTokenizer.from_pretrained(
+    "IvanBespalov/pretrain-gpt2",
+    trust_remote_code=True,
+)
+```
+DiT-MDLM is a plain PyTorch module. Download the checkpoint from Zenodo, then load it directly:
+```python
+import json
+import torch
+from diffchemberta.dit import DiT
+# Architecture is stored in model_config.json (or use the DiT defaults).
+cfg = json.load(open("model_config.json")).get("dit", {})
+checkpoint = torch.load("checkpoints/dit-mdlm/checkpoint_step_1000000.pt", map_location="cpu")
+model = DiT(**cfg)
+model.load_state_dict(checkpoint["model_state_dict"])
+model.eval()
+```
+DiT-MDLM uses the same SentencePiece tokenizer as the RoBERTa models (`chembl_sp_bpe.model`, no `[BOS]`/`[EOS]`); load it from `IvanBespalov/diffchemberta-roberta-mdlm` or use the local `.model` file.
+### Unconditional generation
+The `diffchemberta.generate.generate_samples` helper works with any of the above model + tokenizer pairs (for DiT, pass `uses_time=True`):
+```python
+from diffchemberta.generate import generate_samples
+samples = generate_samples(
+    model=model,
+    tokenizer=tokenizer,
+    batch_size=1000,
+    n_samples=10000,
+    num_steps=50,
+    temperature=0.8,
+    top_k=50,
+    seed=42,
+    device="cuda",
+)
+```
+See also `notebooks/generation.ipynb` and `decoding_sweep/generate_sweep.py` for the original sampling implementations and timing code.
 
 Mean-pooled embeddings of the last layer (DiT-MDLM evaluated at t = 0):
 
